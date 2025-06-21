@@ -38,102 +38,6 @@
 	--button-border:1px solid #ffffff;
 }
 
-/* Amazon */
-.button-amazon {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #212121;
-}
-
-/* Amazon Music */
-.button-amazon-music {
-	--button-text:#000000;
-	--button-background:#25D1DA;
-}
-
-/* Apple App Store */
-.button-appstore {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Apple Music */
-.button-apple-music {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Apple Music Alt */
-.button-apple-music-alt {
-	--button-text:#ffffff;
-	background-image:linear-gradient(to bottom,#FB5C74,#FA233B);
-}
-
-/* Apple Podcasts */
-.button-apple-podcasts {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Apple Podcasts Alt */
-.button-apple-podcasts-alt {
-	--button-text:#ffffff;
-	background-image:linear-gradient(to bottom,#F452FF,#832BC1);
-}
-
-/* Bandcamp */
-.button-bandcamp {
-	--button-text:#ffffff;
-	--button-background:#1d9fc3;
-}
-
-/* Behance */
-.button-behance {
-	--button-text:#ffffff;
-	--button-background:#0057FF;
-  --button-border:1px solid #FFFFFF;
-}
-
-/* Bluesky */
-.button-bluesky {
-	--button-text:#FFFFFF;
-	--button-background:#1185FE;
-}
-
-/* Bluesky Alt */
-.button-bluesky-alt {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #000000;
-}
-
-/* Buy Me a Coffee */
-.button-coffee {
-	--button-text:#000000;
-	--button-background:#ffdd00;
-}
-
-/* Cal.com */
-.button-cal {
-	--button-text:#FFFFFF;
-	--button-background:#292929;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Calendly */
-.button-calendly {
-	--button-text:#FFFFFF;
-	--button-background:#006BFF;
-}
-
-/* Cash App */
-.button-cash-app {
-	--button-text:#ffffff;
-	background-image:linear-gradient(to bottom,#00d64b,#00c244);
-}
 
 /* dev.to */
 .button-dev-to {
@@ -142,50 +46,6 @@
 	--button-border:1px solid #212121;
 }
 
-/* Discogs */
-.button-discogs {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #000000;
-}
-
-/* Discogs Alt */
-.button-discogs-alt {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Discord */
-.button-discord {
-	--button-text:#ffffff;
-	--button-background:#5865F2;
-}
-
-/* Dribbble */
-.button-dribbble {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #212121;
-}
-
-/* Etsy */
-.button-etsy {
-	--button-text:#ffffff;
-	--button-background:#F45800;
-}
-
-/* Facebook */
-.button-faceb {
-	--button-text:#ffffff;
-	--button-background:#1877f2;
-}
-
-/* Facebook Messenger */
-.button-messenger {
-	--button-text:#ffffff;
-	background-image:linear-gradient(25deg,#0099ff,#5f5dff,#a033ff,#c740cc,#ff5280,#ff7061);
-}
 
 /* Figma */
 .button-figma {
@@ -194,18 +54,6 @@
 	--button-border:1px solid #FFFFFF;
 }
 
-/* Fiverr */
-.button-fiverr {
-	--button-text:#ffffff;
-	--button-background:#1DBF73;
-}
-
-/* Flickr */
-.button-flickr {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
 
 /* GitHub */
 .button-github {
@@ -240,58 +88,6 @@
 	--button-border:1px solid #FFFFFF;
 }
 
-/* Google Play Store */
-.button-playstore {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
-
-/* Google Scholar */
-.button-google-scholar {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #212121;
-}
-
-/* Hashnode */
-.button-hashnode {
-	--button-text:#000000;
-	--button-background:#ffffff;
-	--button-border:1px solid #212121;
-}
-
-/* Instagram */
-.button-instagram {
-	--button-text:#ffffff;
-	background-image:linear-gradient(-135deg,#1400c8,#b900b4,#f50000);
-}
-
-/* Kick */
-.button-kick {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #ffffff;
-}
-
-/* Kick Alt */
-.button-kick-alt {
-	--button-text:#000000;
-	--button-background:#01e701;
-}
-
-/* Kickstarter */
-.button-kickstarter {
-	--button-text:#ffffff;
-	--button-background:#05ce78;
-}
-
-/* Kit */
-.button-kit {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
-}
 
 /* Ko-fi */
 .button-ko-fi {
