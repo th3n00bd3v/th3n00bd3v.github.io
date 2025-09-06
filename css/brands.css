@@ -18,7 +18,7 @@
 /* Global Button Hover Effect
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 .button:hover,button:hover {
-	filter:brightness(90%);
+	filter:brightness(65%);
 	transform:translateY(-1px);
 }
 
@@ -132,7 +132,7 @@
 .button-medium {
 	--button-text:#ffffff;
 	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+	--button-border:100px solid #FFFFFF;
 }
 
 /* Microsoft */
