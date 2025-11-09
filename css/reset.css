@@ -1,73 +1,145 @@
 /*
 * LittleLink Reset
-* A minimal CSS reset for LittleLink
+* Modern, accessible CSS reset optimized for LittleLink
+* MIT License — https://littlelink.io
 */
 
-/* Box sizing rules */
-*,
-*::before,
-*::after {
+/* =========================================
+   BOX MODEL & ELEMENT DEFAULTS
+   ========================================= */
+
+/* Use border-box sizing for consistency */
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* Remove default margin */
+/* Remove default margins */
 body,
-h1,
-h2,
-h3,
-h4,
-p,
-figure,
-blockquote,
-dl,
-dd {
+h1, h2, h3, h4, h5, h6,
+p, figure, blockquote,
+dl, dd {
   margin: 0;
 }
 
-/* Remove list styles on ul, ol elements */
-ul,
-ol {
+/* Remove default list styling */
+ul, ol {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-/* Set core root defaults */
-html:focus-within {
-  scroll-behavior: smooth;
+/* Remove quotes from blockquotes */
+blockquote::before,
+blockquote::after {
+  content: '';
 }
 
-/* Set core body defaults */
+/* Remove default link underline (handled in main stylesheet) */
+a {
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* =========================================
+   ROOT & BODY
+   ========================================= */
+
+/* Core root defaults */
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Remove focus outlines when not keyboard navigating */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Modern accessible focus styles */
+:focus-visible {
+  outline: 2px solid #2457F5;
+  outline-offset: 2px;
+}
+
+/* Base body setup */
 body {
   min-height: 100vh;
   text-rendering: optimizeSpeed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  background-color: #ffffff;
+  color: #1a1a1a;
 }
 
-/* Make images easier to work with */
-img,
-picture {
-  max-width: 100%;
+/* =========================================
+   MEDIA ELEMENTS
+   ========================================= */
+
+/* Make images, video, and SVG behave predictably */
+img, picture, video, canvas, svg {
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-/* Inherit fonts for inputs and buttons */
-input,
-button,
-textarea,
-select {
+/* =========================================
+   FORM ELEMENTS
+   ========================================= */
+
+input, button, textarea, select {
   font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
 }
 
-/* Remove all animations and transitions for people that prefer not to see them */
+/* Buttons should look clickable by default */
+button {
+  cursor: pointer;
+}
+
+/* Remove default focus ring in Safari */
+button:focus {
+  outline: none;
+}
+
+/* =========================================
+   TYPOGRAPHY NORMALIZATION
+   ========================================= */
+
+/* Ensure strong and em are semantic, not decorative */
+strong {
+  font-weight: 700;
+}
+em {
+  font-style: italic;
+}
+
+/* Headings inherit color and font */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+/* Respect user’s reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
-  html:focus-within {
+  html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
+
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -75,17 +147,45 @@ select {
   }
 }
 
-/* Modern focus styles */
-:focus:not(:focus-visible) {
-  outline: none;
+/* =========================================
+   DARK THEME SUPPORT
+   ========================================= */
+
+/* Auto-detect system preference */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #4899F7;
+  }
 }
 
-:focus-visible {
-  outline: 2px solid #2457F5;
+/* Manual theme override support */
+:root.theme-dark body {
+  background-color: #121212;
+  color: #ffffff;
+}
+:root.theme-dark :focus-visible {
+  outline: 2px solid #4899F7;
   outline-offset: 2px;
 }
 
-/* Remove touch callout on iOS */
-a {
-  -webkit-touch-callout: none;
+/* =========================================
+   MISC QUALITY-OF-LIFE TWEAKS
+   ========================================= */
+
+/* Remove iOS zoom on input focus */
+@supports (-webkit-touch-callout: none) {
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+/* Make SVG icons align cleanly */
+svg {
+  vertical-align: middle;
+  fill: currentColor;
 }

@@ -5,386 +5,413 @@
 * http://www.opensource.org/licenses/mit-license.php
 */
 
-/* Brand Button Base Styles
-–––––––––––––––––––––––––––––––––––––––––––––––––– */
-/* Only include brand-specific button styling here */
-.button,button {
-  color:var(--button-text,#000000);
-  background-color:var(--button-background,transparent);
-	border:var(--button-border,none);
-	transition:filter 0.2s ease,transform 0.2s ease;
+/* =====================================================
+   GLOBAL BUTTON STYLES
+   ===================================================== */
+
+.button,
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.25;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: filter 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  color: var(--button-text, #000);
+  background-color: var(--button-background, transparent);
+  border: var(--button-border, none);
+  background-image: var(--button-gradient, none);
 }
 
-/* Global Button Hover Effect
-–––––––––––––––––––––––––––––––––––––––––––––––––– */
-.button:hover,button:hover {
-	filter:brightness(65%);
-	transform:translateY(-1px);
+/* Global Hover Effect */
+.button:hover,
+button:hover {
+  filter: brightness(85%);
+  transform: translateY(-2px);
 }
 
-/* Button Icons
-–––––––––––––––––––––––––––––––––––––––––––––––––– */
+/* Active State */
+.button:active,
+button:active {
+  transform: translateY(0);
+  filter: brightness(75%);
+}
+
+/* Focus-visible (accessibility) */
+.button:focus-visible {
+  outline: 2px solid #2457F5;
+  outline-offset: 3px;
+}
+
+/* Icons */
 .icon {
-	filter:var(--icon-filter,none);
+  width: 1.2em;
+  height: 1.2em;
+  flex-shrink: 0;
+  filter: var(--icon-filter, none);
 }
 
-/* Brand-Specific Styles
-–––––––––––––––––––––––––––––––––––––––––––––––––– */
+/* =====================================================
+   BRAND-SPECIFIC BUTTONS
+   ===================================================== */
 
 /* Default */
-.button.button-default {
-	--button-text:#ffffff;
-	--button-background:#2457F5;
-	--button-border:1px solid #ffffff;
+.button-default {
+  --button-text: #ffffff;
+  --button-background: #2457f5;
+  --button-border: 1px solid #ffffff;
 }
 
-
-/* dev.to */
+/* Dev.to */
 .button-dev-to {
-	--button-text:#000000;
-	--button-background:#f5f5f5;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #f5f5f5;
+  --button-border: 1px solid #212121;
 }
-
 
 /* Figma */
 .button-figma {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
-
 
 /* GitHub */
 .button-github {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* GitLab */
 .button-gitlab {
-	--button-text:#ffffff;
-	--button-background:#6151b2;
+  --button-text: #ffffff;
+  --button-background: #6151b2;
 }
 
 /* Goodreads */
 .button-goodreads {
-	--button-text:#333333;
-	--button-background:#f3f1e6;
-	--button-border:1px solid #212121;
+  --button-text: #333333;
+  --button-background: #f3f1e6;
+  --button-border: 1px solid #212121;
 }
 
 /* Google Black */
 .button-google-black {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
-
 
 /* Ko-fi */
 .button-ko-fi {
-	--button-text:#ffffff;
-	--button-background:#000000;
-  --button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Last.fm */
 .button-last-fm {
-	--button-text:#ffffff;
-	--button-background:#D51007;
+  --button-text: #ffffff;
+  --button-background: #d51007;
 }
 
 /* Letterboxd */
 .button-letterboxd {
-	--button-text:#ffffff;
-	--button-background:#2c3440;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #2c3440;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Line */
 .button-line {
-	--button-text:#FFFFFF;
-	--button-background:#06C755;
+  --button-text: #ffffff;
+  --button-background: #06c755;
 }
 
 /* LinkedIn */
 .button-linked {
-	--button-text:#ffffff;
-	--button-background:#2867b2;
+  --button-text: #ffffff;
+  --button-background: #2867b2;
 }
 
 /* Mailchimp */
 .button-mailchimp {
-	--button-text:#000000;
-	--button-background:#FFE01B;
+  --button-text: #000000;
+  --button-background: #ffe01b;
 }
 
 /* Mastodon */
 .button-mastodon {
-	--button-text:#ffffff;
-	--button-background:#17063B;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #17063b;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Medium */
 .button-medium {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:100px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Microsoft */
 .button-microsoft {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Notion */
 .button-notion {
-	--button-text:#000000;
-	--button-background:#ffffff;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #212121;
 }
 
 /* Obsidian */
-.button.button-obsidian {
-	--button-text:#ffffff;
-	--button-background:#262626;
-	--button-border:1px solid #ffffff;
+.button-obsidian {
+  --button-text: #ffffff;
+  --button-background: #262626;
+  --button-border: 1px solid #ffffff;
 }
 
 /* OnlyFans */
 .button-onlyfans {
-	--button-text:#ffffff;
-	--button-background:#00AEEF;
+  --button-text: #ffffff;
+  --button-background: #00aeef;
 }
 
 /* Patreon */
 .button-patreon {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* PayPal */
 .button-paypal {
-	--button-text:#ffffff;
-	--button-background:#002991;
-  --button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #002991;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Pinterest */
 .button-pinterest {
-	--button-text:#000000;
-	--button-background:#ffffff;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #212121;
 }
 
 /* Product Hunt */
 .button-product-hunt {
-	--button-text:#000000;
-	--button-background:#ffffff;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #212121;
 }
 
 /* Read.cv */
 .button-read-cv {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Reddit */
 .button-reddit {
-	--button-text:#FFFFFF;
-	--button-background:#FF4500;
+  --button-text: #ffffff;
+  --button-background: #ff4500;
 }
 
 /* Shop */
 .button-shop {
-	--button-text:#ffffff;
-	--button-background:#5A31F4;
+  --button-text: #ffffff;
+  --button-background: #5a31f4;
 }
 
 /* Signal */
 .button-signal {
-	--button-text:#ffffff;
-	--button-background:#3a76f0;
+  --button-text: #ffffff;
+  --button-background: #3a76f0;
 }
 
 /* Slack */
 .button-slack {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #212121;
 }
 
 /* Snapchat */
 .button-snapchat {
-	--button-text:#000000;
-	--button-background:#fffc00;
+  --button-text: #000000;
+  --button-background: #fffc00;
 }
 
 /* SoundCloud */
 .button-soundcloud {
-	--button-text:#ffffff;
-	--button-background:#ff5500;
+  --button-text: #ffffff;
+  --button-background: #ff5500;
 }
 
 /* Spotify */
 .button-spotify {
-	--button-text:#191414;
-	--button-background:#1db954;
+  --button-text: #191414;
+  --button-background: #1db954;
 }
 
 /* Spotify Alt */
 .button-spotify-alt {
-	--button-text:#FFFFFF;
-	--button-background:#191414;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #191414;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Square */
 .button-square {
-	--button-text:#FFFFFF;
-	--button-background:#006AFF;
+  --button-text: #ffffff;
+  --button-background: #006aff;
 }
 
 /* Stack Overflow */
 .button-stack-overflow {
-	--button-text:#000000;
-	--button-background:#FFFFFF;
-	--button-border:1px solid #000000;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #000000;
 }
 
 /* Steam */
 .button-steam {
-	--button-text:#ffffff;
-	background-image:linear-gradient(90deg,#08BBFF,#2B75FF);
+  --button-text: #ffffff;
+  --button-gradient: linear-gradient(90deg, #08bbff, #2b75ff);
 }
 
 /* Steam Alt */
 .button-steam-alt {
-	--button-text:#ffffff;
-	background-image:linear-gradient(90deg,#09172a,#072a57,#0c5085);
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-gradient: linear-gradient(90deg, #09172a, #072a57, #0c5085);
+  --button-border: 1px solid #ffffff;
 }
 
 /* Strava */
 .button-strava {
-	--button-text:#ffffff;
-	--button-background:#fc5200;
+  --button-text: #ffffff;
+  --button-background: #fc5200;
 }
 
 /* Substack */
 .button-substack {
-	--button-text:#ffffff;
-	--button-background:#FF6719;
+  --button-text: #ffffff;
+  --button-background: #ff6719;
 }
 
 /* Telegram */
 .button-telegram {
-	--button-text:#ffffff;
-	--button-background:#3faee8;
+  --button-text: #ffffff;
+  --button-background: #3faee8;
 }
 
 /* Threads */
 .button-threads {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Threema */
 .button-threema {
-	--button-text:#000000;
-	--button-background:#3fe669;
+  --button-text: #000000;
+  --button-background: #3fe669;
 }
 
 /* TikTok */
 .button-tiktok {
-	--button-text:#ffffff;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Trello */
 .button-trello {
-	--button-text:#ffffff;
-	--button-background:#0065ff;
+  --button-text: #ffffff;
+  --button-background: #0065ff;
 }
 
 /* Tumblr */
 .button-tumb {
-	--button-text:#ffffff;
-	--button-background:#131313;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #131313;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Twitch */
 .button-twitch {
-	--button-text:#ffffff;
-	--button-background:#9146ff;
+  --button-text: #ffffff;
+  --button-background: #9146ff;
 }
 
 /* Unsplash */
 .button-unsplash {
-	--button-text:#000000;
-	--button-background:#ffffff;
-	--button-border:1px solid #212121;
+  --button-text: #000000;
+  --button-background: #ffffff;
+  --button-border: 1px solid #212121;
 }
 
 /* Venmo */
 .button-venmo {
-	--button-text:#ffffff;
-	--button-background:#008CFF;
+  --button-text: #ffffff;
+  --button-background: #008cff;
 }
 
 /* Vimeo */
 .button-vimeo {
-	--button-text:#ffffff;
-	--button-background:#1ab7ea;
+  --button-text: #ffffff;
+  --button-background: #1ab7ea;
 }
 
 /* VSCO */
 .button-vsco {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* WhatsApp */
 .button-whatsapp {
-	--button-text:#ffffff;
-	--button-background:#455a64;
+  --button-text: #ffffff;
+  --button-background: #455a64;
 }
 
 /* WordPress */
 .button-wordpress {
-	--button-text:#ffffff;
-	--button-background:#3858E9;
+  --button-text: #ffffff;
+  --button-background: #3858e9;
 }
 
-/* X */
+/* X (Twitter) */
 .button-x {
-	--button-text:#FFFFFF;
-	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #000000;
+  --button-border: 1px solid #ffffff;
 }
 
 /* YouTube */
 .button-yt {
-	--button-text:#ffffff;
-	--button-background:#282828;
-	--button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #282828;
+  --button-border: 1px solid #ffffff;
 }
 
 /* Zoom */
 .button-zoom {
-	--button-text:#ffffff;
-	--button-background:#0B5CFF;
-  --button-border:1px solid #FFFFFF;
+  --button-text: #ffffff;
+  --button-background: #0b5cff;
+  --button-border: 1px solid #ffffff;
 }
