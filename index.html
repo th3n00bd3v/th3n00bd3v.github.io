@@ -4,24 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>th3n00bd3v | Portfolio</title>
-  
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" type="image/x-icon" href="/images/avatar.png">
+  <link rel="icon" type="image/x-icon" href="assets/images/avatar.png">
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <script src="data.js"></script>
   <script src="script.js" defer></script>
-  
+
   <style>
+    /* Global silky smooth transitions */
+    * {
+      transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                  border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                  color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
     ::-webkit-scrollbar { width: 8px; }
     .dark ::-webkit-scrollbar-track { background: #0d1117; }
     ::-webkit-scrollbar-track { background: #ffffff; }
     .dark ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
     ::-webkit-scrollbar-thumb { background: #d0d7de; border-radius: 10px; }
     ::-webkit-scrollbar-thumb:hover { background: #58a6ff; }
-    
-    .hover-invert:hover img { filter: invert(1) brightness(0); }
-    .dark .hover-invert:hover img { filter: invert(0) brightness(100); }
 
     .timeline-line {
       background: linear-gradient(to bottom, #30363d 0%, #30363d 80%, transparent 100%);
@@ -29,43 +33,62 @@
     html:not(.dark) .timeline-line {
       background: linear-gradient(to bottom, #d0d7de 0%, #d0d7de 80%, transparent 100%);
     }
+
+    html { overflow-y: scroll; scroll-behavior: smooth; }
+
+    /* Ensure social links have a stable layout context for scaling */
+    .social-link-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
   </style>
 </head>
 
-<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen flex justify-center transition-colors duration-300">
+<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen transition-colors duration-300">
   
-  <button id="theme-toggle" class="fixed bottom-6 right-6 p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent z-50">
-    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
-  </button>
+  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+    <button id="back-to-top" class="hidden p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent transform hover:scale-110">
+      <svg class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      </svg>
+    </button>
+    
+    <button id="theme-toggle" class="p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent transform hover:scale-110">
+      <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+      </svg>
+      <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+      </svg>
+    </button>
+  </div>
 
-  <div class="container max-w-[900px] w-[90%] py-16 text-center">
-    <header id="main-header" class="mb-14"></header>
+  <div class="flex flex-col items-center min-h-screen pt-16 px-4">
+    <header id="main-header" class="mb-6 text-center"></header>
+    <div id="resume-link-container" class="mb-12"></div>
 
-    <section class="mb-16 flex flex-col items-center">
-      <h2 class="text-[15px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80">Experience</h2>
-      <div class="relative max-w-md w-full ml-6">
-        <div class="absolute left-0 top-1 bottom-0 w-[2px] timeline-line"></div>
-        <div id="experience-container"></div>
-      </div>
-    </section>
+    <main class="w-full max-w-[900px] flex-grow flex flex-col items-center">
+      <section class="mb-16 w-full flex flex-col items-center">
+        <h2 class="text-[13px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Experience</h2>
+        <div class="relative max-w-md w-full ml-6">
+          <div class="absolute left-0 top-1 bottom-0 w-[2px] timeline-line"></div>
+          <div id="experience-container"></div>
+        </div>
+      </section>
 
-    <section class="mb-16 px-4 text-center">
-      <h2 class="text-[15px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80">Skills</h2>
-      <div id="skills-container" class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-[750px] mx-auto text-left"></div>
-    </section>
+      <section class="mb-16 w-full px-4">
+        <h2 class="text-[13px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Skills</h2>
+        <div id="skills-container" class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-[750px] mx-auto text-left"></div>
+      </section>
 
-    <section class="mb-16 px-4">
-      <h2 class="text-[15px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80">Projects</h2>
-      <div id="projects-container" class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(320px,1fr))]"></div>
-    </section>
+      <section class="mb-16 w-full px-4">
+        <h2 class="text-[13px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Projects</h2>
+        <div id="projects-container" class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] w-full"></div>
+      </section>
+    </main>
 
-    <section class="mb-16 px-4">
-      <h2 class="text-[15px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80">Socials</h2>
-      <div id="socials-container"></div>
-    </section>
-
-    <footer id="main-footer" class="mt-24 pb-12 text-github-muted-light dark:text-github-muted text-xs font-light tracking-[0.1em]"></footer>
+    <footer id="main-footer" class="w-full py-12 mt-auto text-center border-t border-github-border-light dark:border-github-border/30 flex flex-col items-center gap-6"></footer>
   </div>
 </body>
 </html>
