@@ -1,135 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>th3n00bd3v</title>
+  <title>th3n00bd3v | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/x-icon" href="/images/avatar.png">
-  <meta name="description" content="Profile of th3n00bd3v">
-  <meta name="keywords" content="th3n00bd3v, developer, tester, hacker, IT, portfolio">
-  <link rel="canonical" href="https://github.com/th3n00bd3v">
-  <meta name="author" content="th3n00bd3v">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    // Critical: Set theme before page renders to prevent flicker
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+    }
+
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'github-dark': '#0d1117',
+            'github-light': '#ffffff',
+            'github-card': '#161b22',
+            'github-card-light': '#f6f8fa',
+            'github-hover': '#1e2631',
+            'github-border': '#30363d',
+            'github-border-light': '#d0d7de',
+            'github-text': '#e6edf3',
+            'github-text-light': '#1f2328',
+            'github-muted': '#8b949e',
+            'github-muted-light': '#65707e',
+            'github-accent': '#58a6ff',
+          },
+          fontFamily: {
+            sans: ['Outfit', 'Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    .dark ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    .dark ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #d0d7de; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #58a6ff; }
+    
+    .hover-invert:hover img { filter: invert(1) brightness(0); }
+    .dark .hover-invert:hover img { filter: invert(0) brightness(100); }
+
+    .timeline-line {
+      background: linear-gradient(to bottom, #30363d 0%, #30363d 80%, transparent 100%);
+    }
+    .light .timeline-line {
+      background: linear-gradient(to bottom, #d0d7de 0%, #d0d7de 80%, transparent 100%);
+    }
+  </style>
 </head>
 
-<body>
-  <div class="container">
-    <header class="profile">
-      <img class="avatar" src="images/avatar.png" alt="Profile Avatar">
-      <h1>th3n00bd3v</h1>
-      <p>Tester, Hacker, and IT-guy. Constant learner.</p>
+<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen flex justify-center selection:bg-github-accent selection:text-white transition-colors duration-300">
+  
+  <button id="theme-toggle" class="fixed bottom-6 right-6 p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent transition-all z-50">
+    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+  </button>
+
+  <div class="container max-w-[900px] w-[90%] py-16 text-center">
+    
+    <header class="mb-14">
+      <div class="relative inline-block group">
+        <img class="block mx-auto mb-6 w-32 h-32 rounded-full border-4 border-github-border-light dark:border-github-border object-cover transition-all duration-500 group-hover:scale-105 group-hover:border-github-accent shadow-2xl" 
+             src="images/avatar.png" alt="Profile Avatar">
+      </div>
+      <h1 class="text-4xl font-bold dark:text-white mb-2 tracking-tight">th3n00bd3v</h1>
+      <p class="text-github-muted-light dark:text-github-muted text-lg font-light tracking-wide">Software Tester • Cyber Security • IT Enthusiast • Constant Learner</p>
     </header>
 
-    <section class="experience-section">
-      <h2 class="section-title">Experience</h2>
-      <div class="exp-item">
-        <h3 class="role-title">Software QA <span class="badge-current">Current</span></h3>
-        <p class="exp-details">Echelon Consulting L.L.P Pvt. Ltd., Ahmedabad • Sept 2025 - Present</p>
-      </div>
-      <div class="exp-item">
-        <h3 class="role-title">IT Operator - II</h3>
-        <p class="exp-details">IMS, IIT Gandhinagar • July 2024 - Sept 2025</p>
-      </div>
-      <div class="exp-item">
-        <h3 class="role-title">Software Tester</h3>
-        <p class="exp-details">IMS, IIT Gandhinagar • July 2021 - June 2024</p>
-      </div>
-    </section>
+    <section class="mb-16 px-4 flex flex-col items-center">
+      <h2 class="text-[15px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80">Experience</h2>
+      <div class="relative max-w-md w-full text-left ml-6">
+        <div class="absolute left-0 top-1 bottom-0 w-[2px] timeline-line"></div>
+        
+        <div class="mb-12 ml-8 relative group">
+          <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-github-accent border-[3px] border-github-light dark:border-github-dark group-hover:scale-125 transition-all duration-300 shadow-[0_0_10px_rgba(88,166,255,0.4)]"></span>
+          <h3 class="dark:text-white text-xl font-bold leading-tight flex flex-wrap items-center gap-2">
+            Echelon Consulting, L.L.C.
+            <span class="text-[9px] bg-github-accent/10 text-github-accent border border-github-accent/30 px-2 py-0.5 rounded-md uppercase tracking-widest font-bold">Current</span>
+          </h3>
+          <div class="text-github-accent font-medium text-sm mt-1">Software QA</div>
+          <div class="text-github-muted-light dark:text-github-muted text-xs mt-1 font-light italic">September 2025 — Present • Ahmedabad</div>
+        </div>
 
-    <section class="skills-section">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-container">
-        <span class="skill-badge">Manual Testing</span>
-        <span class="skill-badge">Selenium</span>
-        <span class="skill-badge">Linux Hardening</span>
-        <span class="skill-badge">System Admin</span>
-        <span class="skill-badge">SQL</span>
-        <span class="skill-badge">API Testing</span>
-        <span class="skill-badge">Python</span>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">Projects</h2>
-      <div class="card-grid project-grid">
-        <div class="card button-project">
-          <a href="https://th3n00bd3v.github.io/software_tools_repo" target="_blank" rel="noopener">Software Tools Repository</a>
-        </div>
-        <div class="card button-project">
-          <a href="https://explaineasily.netlify.app/" target="_blank" rel="noopener">Explain like a 5-year old</a>
-        </div>
-        <div class="card button-project">
-          <a href="https://github.com/th3n00bd3v/Installed-Apps-List" target="_blank" rel="noopener">Installed Apps Report Generator</a>
-        </div>
-        <div class="card button-project">
-          <a href="https://th3n00bd3v.github.io/devtools_suite" target="_blank" rel="noopener">Devtools Suite</a>
-        </div>
-        <div class="card button-project">
-          <a href="https://th3n00bd3v.github.io/tidbits" target="_blank" rel="noopener">Tidbits</a>
+        <div class="ml-8 relative">
+          <span class="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-github-border-light dark:bg-github-border border-[3px] border-github-light dark:border-github-dark"></span>
+          <div class="mb-6">
+            <h3 class="dark:text-white text-xl font-bold leading-tight">IMS, IIT Gandhinagar</h3>
+          </div>
+          <div class="space-y-6">
+            <div class="group border-l-2 border-github-border-light dark:border-github-border/30 pl-4 hover:border-github-accent transition-all duration-300">
+              <div class="font-semibold text-sm group-hover:text-github-accent transition-colors text-github-accent">IT Operator - II</div>
+              <p class="text-github-muted-light dark:text-github-muted text-xs mt-1">July 2024 — September 2025</p>
+            </div>
+            <div class="group border-l-2 border-github-border-light dark:border-github-border/30 pl-4 hover:border-github-accent transition-all duration-300">
+              <div class="font-semibold text-sm group-hover:text-github-accent transition-colors text-github-accent">Software Tester</div>
+              <p class="text-github-muted-light dark:text-github-muted text-xs mt-1">July 2021 — June 2024</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="section-title">Socials</h2>
-      <div class="card-grid social-grid">
-        <div class="card button-linked">
-          <a href="https://www.linkedin.com/in/sabarish-iyer-b624351b5" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <img class="icon" src="images/icons/linkedin.svg" alt="">
+    <section class="mb-16 px-4">
+    <h2 class="text-[15px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80">Skills</h2>
+
+      <div class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-[750px] mx-auto text-left">
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-github-muted-light dark:text-github-muted uppercase tracking-widest ml-1">Testing</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Manual Testing</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Selenium</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">API Testing</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">SQL</span>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-github-muted-light dark:text-github-muted uppercase tracking-widest ml-1">Programming</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Python</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Bash</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">JavaScript</span>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-github-muted-light dark:text-github-muted uppercase tracking-widest ml-1">IT & Infra</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Linux Hardening</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">System Admin</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Cyber Security</span>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-xs font-bold text-github-muted-light dark:text-github-muted uppercase tracking-widest ml-1">Soft Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Documentation</span>
+            <span class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border/50 px-3 py-1.5 rounded-lg text-sm font-medium hover:border-github-accent transition-all cursor-default">Problem Solving</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-16">
+      <h2 class="text-[15px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80">Projects</h2>
+      <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(320px,1fr))]">
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-github-accent hover:bg-gray-50 dark:hover:bg-github-hover group overflow-hidden flex flex-col shadow-lg">
+          <a href="https://th3n00bd3v.github.io/software_tools_repo" target="_blank" class="p-6 text-left flex flex-col h-full">
+            <h3 class="font-bold dark:text-white group-hover:text-github-accent transition-colors mb-2 tracking-tight text-lg">Software Tools Repository</h3>
+            <p class="text-github-muted-light dark:text-github-muted text-sm leading-relaxed mb-4 flex-grow">A curated list of software tools for system administration and general productivity.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">HTML</span>
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">Markdown</span>
+            </div>
           </a>
         </div>
-        <div class="card button-default">
-          <a href="/assets/sabarishiyer_resume.pdf" target="_blank" rel="noopener" aria-label="Resume">
-            <img class="icon" src="images/icons/generic-cloud.svg" alt="">
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-github-accent hover:bg-gray-50 dark:hover:bg-github-hover group overflow-hidden flex flex-col shadow-lg">
+          <a href="https://explaineasily.netlify.app/" target="_blank" class="p-6 text-left flex flex-col h-full">
+            <h3 class="font-bold dark:text-white group-hover:text-github-accent transition-colors mb-2 tracking-tight text-lg">Explain like a 5-year old</h3>
+            <p class="text-github-muted-light dark:text-github-muted text-sm leading-relaxed mb-4 flex-grow">Simplifying technical and non-technical concepts into easy-to-understand language.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">React</span>
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">Netlify</span>
+            </div>
           </a>
         </div>
-        <div class="card button-gitlab">
-          <a href="https://gitlab.com/users/th3n00bd3v/projects" target="_blank" rel="noopener" aria-label="GitLab">
-            <img class="icon" src="images/icons/gitlab.svg" alt="">
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-github-accent hover:bg-gray-50 dark:hover:bg-github-hover group overflow-hidden flex flex-col shadow-lg">
+          <a href="https://github.com/th3n00bd3v/Installed-Apps-List" target="_blank" class="p-6 text-left flex flex-col h-full">
+            <h3 class="font-bold dark:text-white group-hover:text-github-accent transition-colors mb-2 tracking-tight text-lg">Apps Report Generator</h3>
+            <p class="text-github-muted-light dark:text-github-muted text-sm leading-relaxed mb-4 flex-grow">Utility script to generate comprehensive reports of installed software for system audits.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">Shell</span>
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">CLI</span>
+            </div>
           </a>
         </div>
-        <div class="card button-dev-to">
-          <a href="https://dev.to/th3n00bd3v" target="_blank" rel="noopener" aria-label="Dev.to">
-            <img class="icon" src="images/icons/dev-to.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-letterboxd">
-          <a href="https://letterboxd.com/zabilac/" target="_blank" rel="noopener" aria-label="Letterboxd">
-            <img class="icon" src="images/icons/letterboxd.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-reddit">
-          <a href="https://www.reddit.com/u/th3n00bd3v/" target="_blank" rel="noopener" aria-label="Reddit">
-            <img class="icon" src="images/icons/reddit.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-vsco">
-          <a href="https://vsco.co/th3n00bd3v/gallery" target="_blank" rel="noopener" aria-label="VSCO">
-            <img class="icon" src="images/icons/vsco.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-x">
-          <a href="https://x.com/th3n00bd3v" target="_blank" rel="noopener" aria-label="X Logo">
-            <img class="icon" src="images/icons/x.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-default">
-          <a href="mailto:siyer8798@proton.me" target="_blank" rel="noopener" aria-label="Email ProtonMail">
-            <img class="icon" src="images/icons/generic-email.svg" alt="">
-          </a>
-        </div>
-        <div class="card button-default">
-          <a href="mailto:iyer8798@gmail.com" target="_blank" rel="noopener" aria-label="Email Gmail">
-            <img class="icon" src="images/icons/generic-email-alt.svg" alt="">
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:border-github-accent hover:bg-gray-50 dark:hover:bg-github-hover group overflow-hidden flex flex-col shadow-lg">
+          <a href="https://th3n00bd3v.github.io/devtools_suite" target="_blank" class="p-6 text-left flex flex-col h-full">
+            <h3 class="font-bold dark:text-white group-hover:text-github-accent transition-colors mb-2 tracking-tight text-lg">Devtools Suite</h3>
+            <p class="text-github-muted-light dark:text-github-muted text-sm leading-relaxed mb-4 flex-grow">Browser-based utility suite designed to streamline common developer and tester workflows.</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">Javascript</span>
+              <span class="text-[10px] bg-github-light dark:bg-github-dark border border-github-border-light dark:border-github-border px-2 py-0.5 rounded text-github-accent font-bold uppercase">CSS</span>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
-    <footer>
-      Made by <a href="https://github.com/th3n00bd3v">th3n00bd3v</a> using <a href="https://littlelink.io/">LittleLink</a> as reference.
+    <section class="mb-16">
+      <h2 class="text-[15px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80">Socials</h2>
+      <div class="grid gap-3 grid-cols-4 sm:grid-cols-6 lg:grid-cols-10 max-w-[800px] mx-auto px-2">
+        
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:bg-[#0077b5] hover:border-[#0077b5] hover:-translate-y-1 group aspect-square flex items-center justify-center">
+          <a href="https://www.linkedin.com/in/sabarish-iyer-b624351b5" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/linkedin.svg" alt="LinkedIn">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:border-github-accent group aspect-square flex items-center justify-center">
+          <a href="/assets/sabarishiyer_resume.pdf" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/generic-cloud.svg" alt="Resume">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-[#fc6d26] hover:border-[#fc6d26] group aspect-square flex items-center justify-center">
+          <a href="https://gitlab.com/users/th3n00bd3v/projects" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/gitlab.svg" alt="GitLab">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-white hover:border-white group hover-invert aspect-square flex items-center justify-center">
+          <a href="https://dev.to/th3n00bd3v" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/dev-to.svg" alt="Dev.to">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-[#48eb6e] hover:border-[#00e054] group aspect-square flex items-center justify-center">
+          <a href="https://letterboxd.com/zabilac/" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/letterboxd.svg" alt="Letterboxd">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-[#ff4500] hover:border-[#ff4500] group aspect-square flex items-center justify-center">
+          <a href="https://www.reddit.com/u/th3n00bd3v/" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/reddit.svg" alt="Reddit">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-[#c9c8c8] hover:border-white group hover-invert aspect-square flex items-center justify-center">
+          <a href="https://vsco.co/th3n00bd3v/gallery" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/vsco.svg" alt="VSCO">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:bg-black hover:border-github-border group aspect-square flex items-center justify-center">
+          <a href="https://x.com/th3n00bd3v" target="_blank" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/x.svg" alt="X">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:border-github-accent group aspect-square flex items-center justify-center">
+          <a href="mailto:siyer8798@proton.me" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/generic-email.svg" alt="Email Proton">
+          </a>
+        </div>
+
+        <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 hover:border-github-accent group aspect-square flex items-center justify-center">
+          <a href="mailto:iyer8798@gmail.com" class="w-full h-full flex items-center justify-center p-3">
+            <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/generic-email-alt.svg" alt="Email Gmail">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-24 pb-12 text-github-muted-light dark:text-github-muted text-xs font-light tracking-[0.1em]">
+      &copy; 2026 <a href="https://github.com/th3n00bd3v" target="_blank" class="text-github-accent hover:text-github-accent/80 transition-colors">th3n00bd3v</a> • Built with <a href="https://tailwindcss.com" target="_blank" class="text-github-accent hover:text-github-accent/80 transition-colors">Tailwind CSS</a>
     </footer>
   </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
