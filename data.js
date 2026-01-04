@@ -6,17 +6,20 @@ const PORTFOLIO_DATA = {
   },
   experience: [
     {
-      company: "Echelon Consulting, L.L.C.",
+      company: "Echelon Consulting, L.L.C., Ahmedabad",
       role: "Software QA",
       period: "September 2025 — Present",
-      location: "Ahmedabad",
       current: true
     },
     {
       company: "IMS, IIT Gandhinagar",
-      role: "IT Operator - II",
-      period: "July 2021 — September 2025",
-      subRoles: ["IT Operator - II (July 2024 - Sept 2025)", "Software Tester (July 2021 - June 2024)"]
+      role: "IT Operator",
+      period: "July 2021 — September 2025"
+    },
+    {
+      company: "",
+      role: "Software Tester",
+      period: "July 2021 — June 2024"
     }
   ],
   skills: [

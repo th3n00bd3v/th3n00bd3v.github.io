@@ -65,8 +65,8 @@ function renderExperience() {
         ${exp.current ? '<span class="text-[9px] bg-github-accent/10 text-github-accent border border-github-accent/30 px-2 py-0.5 rounded-md uppercase tracking-widest font-bold">Current</span>' : ''}
       </h3>
       <div class="text-github-accent font-medium text-sm mt-1">${exp.role}</div>
-      <div class="text-github-muted-light dark:text-github-muted text-xs mt-1 italic">${exp.period}</div>
-      ${exp.subRoles ? exp.subRoles.map(sub => `<div class="text-github-muted-light dark:text-github-muted text-[11px] mt-1 opacity-80">• ${sub}</div>`).join('') : ''}
+      <div class="text-github-muted-light dark:text-github-muted text-xs mt-1 italic">${exp.period} ${exp.location ? '• ' + exp.location : ''}</div>
+      ${exp.subRoles ? exp.subRoles.map(sub => `<div class="text-github-muted-light dark:text-github-muted text-[11px] mt-1 opacity-80 font-light">• ${sub}</div>`).join('') : ''}
     </div>
   `).join('');
 }
@@ -100,20 +100,26 @@ function renderProjects() {
 
 function renderSocials() {
   const container = document.getElementById('socials-container');
+  container.className = "flex flex-wrap justify-center gap-8 max-w-[800px] mx-auto px-2";
+  
   container.innerHTML = PORTFOLIO_DATA.socials.map(s => `
-    <div class="bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border rounded-xl transition-all hover:-translate-y-1 group aspect-square flex items-center justify-center ${s.invert ? 'hover-invert hover:bg-white' : ''}" 
-         onmouseover="this.style.backgroundColor='${s.color || ''}'; this.style.borderColor='${s.color || ''}'"
-         onmouseout="this.style.backgroundColor=''; this.style.borderColor=''">
-      <a href="${s.url}" target="_blank" class="w-full h-full flex items-center justify-center p-3">
-        <img class="w-6 h-6 object-contain transition-transform group-hover:scale-110" src="images/icons/${s.icon}" alt="${s.name}">
-      </a>
-    </div>
+    <a href="${s.url}" 
+       target="_blank" 
+       title="${s.name}"
+       class="transition-all duration-300 transform hover:-translate-y-2 hover:scale-125"
+       style="filter: drop-shadow(0 0 0 transparent);"
+       onmouseover="this.style.filter='drop-shadow(0 0 8px ${s.color || '#58a6ff'})'"
+       onmouseout="this.style.filter='none'">
+      <img class="w-7 h-7 object-contain ${s.invert ? 'dark:invert-0 invert' : ''}" 
+           src="images/icons/${s.icon}" 
+           alt="${s.name}">
+    </a>
   `).join('');
 }
 
 function renderFooter() {
   document.getElementById('main-footer').innerHTML = `
-    &copy; ${new Date().getFullYear()} <a href="https://github.com/th3n00bd3v" target="_blank" class="text-github-accent">th3n00bd3v</a> • Built with <a href="https://tailwindcss.com" target="_blank" class="text-github-accent">Tailwind CSS</a>
+    &copy; ${new Date().getFullYear()} <a href="https://github.com/th3n00bd3v" target="_blank" class="text-github-accent hover:text-github-accent/80 transition-colors">th3n00bd3v</a> • Built with <a href="https://tailwindcss.com" target="_blank" class="text-github-accent hover:text-github-accent/80 transition-colors">Tailwind CSS</a>
   `;
 }
 
