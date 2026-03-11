@@ -29,7 +29,8 @@ const PORTFOLIO_DATA = {
     { title: "Software Tools Repository", desc: "A curated list of software tools for system administration and productivity.", url: "https://th3n00bd3v.github.io/software_tools_repo", tags: ["HTML", "Tailwind CSS"] },
     { title: "Explain like a 5-year old", desc: "Simplifying technical concepts into easy-to-understand language.", url: "https://explaineasily.netlify.app/", tags: ["React", "Netlify"] },
     { title: "Apps Report Generator", desc: "Utility script to generate comprehensive reports of installed software.", url: "https://github.com/th3n00bd3v/Installed-Apps-List", tags: ["PowerShell", "CLI"] },
-    { title: "Devtools Suite", desc: "Browser-based utility suite designed to streamline common developer workflows.", url: "https://th3n00bd3v.github.io/devtools_suite", tags: ["HTML/CSS", "JavaScript"] }
+    { title: "Devtools Suite", desc: "Browser-based utility suite designed to streamline common developer workflows.", url: "https://th3n00bd3v.github.io/devtools_suite", tags: ["HTML/CSS", "JavaScript"] },
+    { title: "Work Pulse", desc: "A time calculator app for tracking your work time and breaks for time management.", url: "https://th3n00bd3v.github.io/workpulse", tags: ["HTML/CSS", "JavaScript"] }
   ],
   socials: [
     { name: "LinkedIn", icon: "linkedin.svg", url: "https://www.linkedin.com/in/sabarish-iyer-b624351b5", color: "#0077b5" },
