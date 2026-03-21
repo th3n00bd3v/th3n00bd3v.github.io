@@ -1,7 +1,7 @@
 const PORTFOLIO_DATA = {
   profile: {
     name: "th3n00bd3v",
-    bio: "Software Tester • Cyber Security • IT Enthusiast • Constant Learner",
+    bioRoles: ["Software Tester", "Cyber Security", "IT Enthusiast", "Constant Learner"],
     avatar: "assets/images/avatar.png"
   },
   experience: [
@@ -14,7 +14,7 @@ const PORTFOLIO_DATA = {
     },
     {
       company: "IMS, IIT Gandhinagar",
-      role: "IT Operator - II",
+      role: "Software Tester --> IT Operator - II",
       period: "July 2021 — September 2025",
       subRoles: ["IT Operator - II (July 2024 - Sept 2025)", "Software Tester (July 2021 - June 2024)"]
     }
@@ -33,14 +33,14 @@ const PORTFOLIO_DATA = {
     { title: "Work Pulse", desc: "A time calculator app for tracking your work time and breaks for time management.", url: "https://th3n00bd3v.github.io/workpulse", tags: ["HTML/CSS", "JavaScript"] }
   ],
   socials: [
-    { name: "LinkedIn", icon: "linkedin.svg", url: "https://www.linkedin.com/in/sabarish-iyer-b624351b5", color: "#0077b5" },
-    { name: "GitLab", icon: "gitlab.svg", url: "https://gitlab.com/users/th3n00bd3v/projects", color: "#fc6d26" },
-    { name: "Dev.to", icon: "dev-to.svg", url: "https://dev.to/th3n00bd3v", color: "#ffffff" },
-    { name: "Letterboxd", icon: "letterboxd.svg", url: "https://letterboxd.com/zabilac/", color: "#00e054" },
-    { name: "Reddit", icon: "reddit.svg", url: "https://www.reddit.com/u/th3n00bd3v/", color: "#ff4500" },
-    { name: "VSCO", icon: "vsco.svg", url: "https://vsco.co/th3n00bd3v/gallery", color: "#ffffff" },
-    { name: "X", icon: "x.svg", url: "https://x.com/th3n00bd3v", color: "#ffffff" },
-    { name: "Proton", icon: "generic-email.svg", url: "mailto:siyer8798@proton.me", color: "#6d4aff" },
-    { name: "Gmail", icon: "generic-email-alt.svg", url: "mailto:iyer8798@gmail.com", color: "#ea4335" }
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/sabarish-iyer-b624351b5", color: "#0077b5" },
+    { name: "GitLab", url: "https://gitlab.com/users/th3n00bd3v/projects", color: "#fc6d26" },
+    { name: "Dev.to", url: "https://dev.to/th3n00bd3v", color: "#ffffff" },
+    { name: "Letterboxd", url: "https://letterboxd.com/zabilac/", color: "#00e054" },
+    { name: "Reddit", url: "https://www.reddit.com/u/th3n00bd3v/", color: "#ff4500" },
+    { name: "VSCO", url: "https://vsco.co/th3n00bd3v/gallery", color: "#ffffff" },
+    { name: "X", url: "https://x.com/th3n00bd3v", color: "#ffffff" },
+    { name: "Proton", url: "mailto:siyer8798@proton.me", color: "#6d4aff" },
+    { name: "Gmail", url: "mailto:iyer8798@gmail.com", color: "#ea4335" }
   ]
 };
