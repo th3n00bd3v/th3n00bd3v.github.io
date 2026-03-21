@@ -4,91 +4,67 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>th3n00bd3v | Portfolio</title>
+  
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" type="image/x-icon" href="assets/images/avatar.png">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="tailwind.config.js"></script> 
+  
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   
   <script src="data.js"></script>
   <script src="script.js" defer></script>
-
-  <style>
-    /* Global silky smooth transitions */
-    * {
-      transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-                  border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-                  color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
-                  transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    ::-webkit-scrollbar { width: 8px; }
-    .dark ::-webkit-scrollbar-track { background: #0d1117; }
-    ::-webkit-scrollbar-track { background: #ffffff; }
-    .dark ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb { background: #d0d7de; border-radius: 10px; }
-    ::-webkit-scrollbar-thumb:hover { background: #58a6ff; }
-
-    .timeline-line {
-      background: linear-gradient(to bottom, #30363d 0%, #30363d 80%, transparent 100%);
-    }
-    html:not(.dark) .timeline-line {
-      background: linear-gradient(to bottom, #d0d7de 0%, #d0d7de 80%, transparent 100%);
-    }
-
-    html { overflow-y: scroll; scroll-behavior: smooth; }
-
-    /* Ensure social links have a stable layout context for scaling */
-    .social-link-item {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-  </style>
 </head>
 
-<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen transition-colors duration-300">
+<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen">
   
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
-    <button id="back-to-top" class="hidden p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent transform hover:scale-110">
-      <svg class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-      </svg>
+  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[100]">
+    <button id="back-to-top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
+      <svg class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
     </button>
-    
-    <button id="theme-toggle" class="p-3 rounded-full bg-github-card-light dark:bg-github-card border border-github-border-light dark:border-github-border shadow-xl hover:border-github-accent transform hover:scale-110">
-      <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-      </svg>
-      <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
-      </svg>
+    <button id="theme-toggle" class="p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
+      <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+      <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
     </button>
   </div>
 
-  <div class="flex flex-col items-center min-h-screen pt-16 px-4">
-    <header id="main-header" class="mb-6 text-center"></header>
-    <div id="resume-link-container" class="mb-12"></div>
+  <div id="sticky-header-container">
+    <div class="header-visual-bar glass-card header-mask">
+      <div id="header-wrapper">
+        <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
+        <div id="header-text-block">
+          <h1 id="display-name" class="font-bold dark:text-white tracking-tight font-sans"></h1>
+          <p id="typing-text" class="text-github-accent font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
+        </div>
+        <div id="resume-link-container"></div>
+      </div>
+    </div>
+  </div>
 
-    <main class="w-full max-w-[900px] flex-grow flex flex-col items-center">
-      <section class="mb-16 w-full flex flex-col items-center">
-        <h2 class="text-[13px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Experience</h2>
-        <div class="relative max-w-md w-full ml-6">
-          <div class="absolute left-0 top-1 bottom-0 w-[2px] timeline-line"></div>
-          <div id="experience-container"></div>
+  <div class="h-64 md:h-80"></div>
+
+  <div class="flex flex-col items-center px-4 w-full max-w-[1000px] mx-auto space-y-16 pb-20">
+    <main class="w-full space-y-16">
+      
+      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
+        <h2 class="text-[14px] font-bold mb-12 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Experience</h2>
+        <div class="relative max-w-xl mx-auto">
+          <div class="absolute left-0 top-1 bottom-0 w-[1px] bg-github-accent/20"></div>
+          <div id="experience-container" class="w-full"></div>
         </div>
       </section>
 
-      <section class="mb-16 w-full px-4">
-        <h2 class="text-[13px] font-bold mb-10 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Skills</h2>
-        <div id="skills-container" class="grid gap-8 grid-cols-1 md:grid-cols-2 max-w-[750px] mx-auto text-left"></div>
+      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
+        <h2 class="text-[14px] font-bold mb-12 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Technical Arsenal</h2>
+        <div id="skills-container" class="grid gap-10 grid-cols-1 md:grid-cols-2 text-left w-full"></div>
       </section>
 
-      <section class="mb-16 w-full px-4">
-        <h2 class="text-[13px] font-bold mb-8 text-github-accent tracking-[0.3em] uppercase opacity-80 text-center">Projects</h2>
-        <div id="projects-container" class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(300px,1fr))] w-full"></div>
+      <section class="w-full">
+        <h2 class="text-[14px] font-bold mb-10 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Projects</h2>
+        <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-stretch"></div>
       </section>
+
     </main>
-
-    <footer id="main-footer" class="w-full py-12 mt-auto text-center border-t border-github-border-light dark:border-github-border/30 flex flex-col items-center gap-6"></footer>
+    <footer id="main-footer" class="w-full py-12 text-center border-t border-github-border/20 flex flex-col items-center gap-6"></footer>
   </div>
 </body>
 </html>
