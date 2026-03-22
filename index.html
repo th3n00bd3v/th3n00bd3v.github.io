@@ -4,20 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>th3n00bd3v | Portfolio</title>
-  
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind.config.js"></script> 
-  
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
   <script src="data.js"></script>
   <script src="script.js" defer></script>
 </head>
-
 <body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen">
   
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[100]">
+  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[110]">
     <button id="back-to-top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
       <svg class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
     </button>
@@ -28,21 +24,20 @@
   </div>
 
   <div id="sticky-header-container">
-    <div class="header-visual-bar glass-card header-mask">
+    <div class="header-visual-bar header-mask">
       <div id="header-wrapper">
         <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
         <div id="header-text-block">
           <h1 id="display-name" class="font-bold dark:text-white tracking-tight font-sans"></h1>
           <p id="typing-text" class="text-github-accent font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
         </div>
-        <div id="resume-link-container"></div>
       </div>
     </div>
   </div>
 
   <div class="h-64 md:h-80"></div>
 
-  <div class="flex flex-col items-center px-4 w-full max-w-[1000px] mx-auto space-y-16 pb-20">
+  <div class="flex flex-col items-center px-4 w-full max-w-[1000px] mx-auto space-y-16 pb-12">
     <main class="w-full space-y-16">
       
       <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
@@ -63,8 +58,13 @@
         <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-stretch"></div>
       </section>
 
+      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
+        <h2 class="text-[14px] font-bold mb-10 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Connect</h2>
+        <div id="connect-container" class="max-w-2xl mx-auto"></div>
+      </section>
+
     </main>
-    <footer id="main-footer" class="w-full py-12 text-center border-t border-github-border/20 flex flex-col items-center gap-6"></footer>
+    <footer id="main-footer" class="w-full py-8 text-center border-t border-github-border/10 flex flex-col items-center"></footer>
   </div>
 </body>
 </html>
