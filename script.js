@@ -30,26 +30,18 @@ function renderConnect(container, data) {
 
   container.innerHTML = `
     <div class="mb-10 flex justify-center sm:justify-start">
-      <a href="assets/sabarishiyer_resume.pdf" target="_blank" 
-         class="skill-pill glass-card px-8 py-3 rounded-2xl text-sm font-bold border-github-accent/30 shadow-lg shadow-github-accent/5">
-        RESUME
-      </a>
+      <a href="assets/sabarishiyer_resume.pdf" target="_blank" class="skill-pill glass-card px-8 py-3 rounded-2xl text-sm font-bold border-github-accent/30 shadow-lg shadow-github-accent/5">RESUME</a>
     </div>
     <div class="space-y-10">
       ${categories.map(cat => `
         <div class="space-y-4">
           <h3 class="text-[11px] font-bold text-github-accent uppercase tracking-[0.3em] font-mono opacity-70">${cat.label}</h3>
           <div class="flex flex-wrap gap-3">
-            ${cat.items.map(i => `
-              <a href="${i.url}" target="_blank" class="skill-pill glass-card px-5 py-2.5 rounded-xl text-[13px] font-medium hover:scale-105 transform font-mono transition-all">
-                ${i.name}
-              </a>
-            `).join('')}
+            ${cat.items.map(i => `<a href="${i.url}" target="_blank" class="skill-pill glass-card px-5 py-2.5 rounded-xl text-[13px] font-medium hover:scale-105 transform font-mono transition-all">${i.name}</a>`).join('')}
           </div>
         </div>
       `).join('')}
-    </div>
-  `;
+    </div>`;
 }
 
 function renderExperience(container, data) {
@@ -67,13 +59,7 @@ function renderSkills(container, data) {
   container.innerHTML = data.map(s => `
     <div class="space-y-4">
       <h3 class="text-sm font-bold text-github-accent uppercase tracking-[0.3em] font-mono">${s.category}</h3>
-      <div class="flex flex-wrap gap-2">
-        ${s.items.map(i => `
-          <span class="skill-pill glass-card px-4 py-2 rounded-xl text-[13px] font-medium hover:scale-105 transform font-mono transition-all">
-            ${i}
-          </span>
-        `).join('')}
-      </div>
+      <div class="flex flex-wrap gap-2">${s.items.map(i => `<span class="skill-pill glass-card px-4 py-2 rounded-xl text-[13px] font-medium hover:scale-105 transform font-mono transition-all">${i}</span>`).join('')}</div>
     </div>`).join('');
 }
 
@@ -91,10 +77,7 @@ function renderProjects(container, data) {
 }
 
 function renderFooter(footer) {
-  footer.innerHTML = `
-    <div class="text-github-muted text-[10px] font-mono uppercase tracking-[0.2em] opacity-40">
-      &copy; ${new Date().getFullYear()} th3n00bd3v <span class="mx-2">•</span> <span class="text-github-accent font-bold">Operational</span>
-    </div>`;
+  footer.innerHTML = `<div class="text-github-muted text-[10px] font-mono uppercase tracking-[0.2em] opacity-40">&copy; ${new Date().getFullYear()} th3n00bd3v <span class="mx-2">•</span> <span class="text-github-accent font-bold">Operational</span></div>`;
 }
 
 function initScrollEffects() {
@@ -103,8 +86,18 @@ function initScrollEffects() {
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
     header.classList.toggle('header-shrunk', y > 80);
-    if (btt) btt.classList.toggle('hidden', y < 400);
+    if (btt) {
+      if (y > 400) {
+        btt.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+        btt.classList.add('flex', 'opacity-100', 'pointer-events-auto');
+      } else {
+        btt.classList.add('opacity-0', 'pointer-events-none');
+        btt.classList.remove('opacity-100', 'pointer-events-auto');
+        setTimeout(() => { if (window.scrollY <= 400) btt.classList.add('hidden'); }, 300);
+      }
+    }
   }, { passive: true });
+  btt?.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 }
 
 function initTheme() {
@@ -112,24 +105,15 @@ function initTheme() {
   const themeBtn = document.getElementById('theme-toggle');
   const lightIcon = document.getElementById('theme-toggle-light-icon');
   const darkIcon = document.getElementById('theme-toggle-dark-icon');
-
   const updateIcons = () => {
     const isDark = root.classList.contains('dark');
     lightIcon.classList.toggle('hidden', !isDark);
     darkIcon.classList.toggle('hidden', isDark);
   };
-
-  // 1. Set initial theme based on storage or system
   if (localStorage.getItem('color-theme') === 'dark' || (!localStorage.getItem('color-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     root.classList.add('dark');
-  } else {
-    root.classList.remove('dark');
-  }
-
-  // 2. Run icon update immediately on load
+  } else { root.classList.remove('dark'); }
   updateIcons();
-
-  // 3. Handle click toggle
   themeBtn?.addEventListener('click', () => {
     root.classList.toggle('dark');
     localStorage.setItem('color-theme', root.classList.contains('dark') ? 'dark' : 'light');
