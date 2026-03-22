@@ -109,14 +109,31 @@ function initScrollEffects() {
 
 function initTheme() {
   const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const lightIcon = document.getElementById('theme-toggle-light-icon');
+  const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+  const updateIcons = () => {
+    const isDark = root.classList.contains('dark');
+    lightIcon.classList.toggle('hidden', !isDark);
+    darkIcon.classList.toggle('hidden', isDark);
+  };
+
+  // 1. Set initial theme based on storage or system
   if (localStorage.getItem('color-theme') === 'dark' || (!localStorage.getItem('color-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     root.classList.add('dark');
+  } else {
+    root.classList.remove('dark');
   }
-  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+
+  // 2. Run icon update immediately on load
+  updateIcons();
+
+  // 3. Handle click toggle
+  themeBtn?.addEventListener('click', () => {
     root.classList.toggle('dark');
     localStorage.setItem('color-theme', root.classList.contains('dark') ? 'dark' : 'light');
-    document.getElementById('theme-toggle-light-icon').classList.toggle('hidden', !root.classList.contains('dark'));
-    document.getElementById('theme-toggle-dark-icon').classList.toggle('hidden', root.classList.contains('dark'));
+    updateIcons();
   });
 }
 
