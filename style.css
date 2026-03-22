@@ -1,41 +1,163 @@
-.glass-card, #avatar-img, .header-visual-bar, h1#display-name, #header-wrapper {
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), height 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
+/* 1. Core Transitions & Layout Fixes */
+.glass-card, #avatar-img, .header-visual-bar, h1#display-name, #header-wrapper { 
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
 }
-body { background-attachment: fixed; background-color: #f5f3ff; background-image: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%); }
-.dark body { background-color: #0d1117; background-image: radial-gradient(circle at 50% 50%, rgba(88, 166, 255, 0.05) 0%, transparent 50%); }
 
-#sticky-header-container { width: 100%; position: sticky; top: 0; z-index: 100; }
-.header-visual-bar { 
-  position: absolute; top: 0; left: 0; width: 100%; height: 280px; 
-  display: flex; align-items: center; 
-  background: transparent;
-  border-bottom: none; /* Removed */
+body { 
+  background-attachment: fixed; 
+  background-color: #f5f3ff; 
+  background-image: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%); 
 }
+
+.dark body { 
+  background-color: #0d1117; 
+  background-image: radial-gradient(circle at 50% 50%, rgba(88, 166, 255, 0.05) 0%, transparent 50%); 
+}
+
+/* 2. Header & Wrapper (Fixing the "Jumping" Transition) */
+#sticky-header-container { 
+  width: 100%; 
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+}
+
+.header-visual-bar { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 280px; 
+  display: flex; 
+  align-items: center; 
+  background: transparent; 
+}
+
 .header-shrunk .header-visual-bar { 
   height: 80px; 
-  background: rgba(245, 243, 255, 0.75); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); 
+  background: rgba(245, 243, 255, 0.75); 
+  backdrop-filter: blur(20px); 
+  -webkit-backdrop-filter: blur(20px); 
 }
-.dark .header-shrunk .header-visual-bar { background: rgba(13, 17, 23, 0.75); }
 
-#header-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 1000px; margin: 0 auto; width: 100%; padding: 0 1.5rem; gap: 1.5rem; }
-.header-shrunk #header-wrapper { flex-direction: row; justify-content: space-between; gap: 0; }
+.dark .header-shrunk .header-visual-bar { 
+  background: rgba(13, 17, 23, 0.75); 
+}
 
-.skill-pill { display: inline-block; transition: all 0.3s ease; cursor: pointer !important; user-select: none; text-decoration: none; }
-html:not(.dark) .skill-pill { background: rgba(15, 23, 42, 0.95) !important; color: #f8fafc !important; border: 1.5px solid #0f172a; }
-html:not(.dark) .skill-pill:hover { background: #0f172a !important; border-color: #8b5cf6 !important; box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); transform: translateY(-3px); }
-.dark .skill-pill { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1); }
-.dark .skill-pill:hover { border-color: #8b5cf6; background: rgba(139, 92, 246, 0.1); box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); transform: translateY(-3px); }
+#header-wrapper { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center; 
+  max-width: 1000px; 
+  margin: 0 auto; 
+  width: 100%; 
+  padding: 0 1.5rem; 
+  gap: 1.5rem; 
+}
 
-#avatar-img { width: 120px; height: 120px; border-radius: 9999px; border: 2px solid rgba(139, 92, 246, 0.3); }
-.header-shrunk #avatar-img { width: 48px; height: 48px; }
-h1#display-name { font-size: 2.75rem; line-height: 1.1; margin-bottom: 4px; }
-.header-shrunk h1#display-name { font-size: 1.25rem; margin-bottom: 0; }
-.header-mask { -webkit-mask-image: linear-gradient(to bottom, black 100%, transparent 100%); mask-image: linear-gradient(to bottom, black 100%, transparent 100%); }
+.header-shrunk #header-wrapper { 
+  flex-direction: row; 
+  justify-content: space-between; 
+  gap: 1rem; 
+}
 
-.glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
-html:not(.dark) .glass-card { background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(139, 92, 246, 0.15); box-shadow: 0 10px 30px -10px rgba(0,0,0,0.03); }
+/* 3. Avatar Fix (Correcting the Rectangular Distortion) */
+#avatar-img { 
+  width: 120px; 
+  height: 120px; 
+  aspect-ratio: 1 / 1;      /* Forces square dimensions */
+  border-radius: 50%;       /* Stable rounding */
+  object-fit: cover; 
+  flex-shrink: 0;           /* Prevents "squeezing" during flex-direction change */
+  border: 2px solid rgba(139, 92, 246, 0.3); 
+}
 
+.header-shrunk #avatar-img { 
+  width: 48px; 
+  height: 48px; 
+}
+
+/* 4. Typography & Shrunk States */
+h1#display-name { 
+  font-size: 2.75rem; 
+  line-height: 1.1; 
+  margin-bottom: 4px; 
+}
+
+.header-shrunk h1#display-name { 
+  font-size: 1.25rem; 
+  margin-bottom: 0; 
+}
+
+.header-mask { 
+  -webkit-mask-image: linear-gradient(to bottom, black 100%, transparent 100%); 
+  mask-image: linear-gradient(to bottom, black 100%, transparent 100%); 
+}
+
+/* 5. Interactive Pills & Glass Cards */
+.skill-pill { 
+  display: inline-block; 
+  transition: all 0.3s ease; 
+  cursor: pointer !important; 
+  user-select: none; 
+  text-decoration: none; 
+}
+
+html:not(.dark) .skill-pill { 
+  background: rgba(15, 23, 42, 0.95) !important; 
+  color: #f8fafc !important; 
+  border: 1.5px solid #0f172a; 
+}
+
+html:not(.dark) .skill-pill:hover { 
+  background: #0f172a !important; 
+  border-color: #8b5cf6 !important; 
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); 
+  transform: translateY(-3px); 
+}
+
+.dark .skill-pill { 
+  background: rgba(255, 255, 255, 0.03); 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.dark .skill-pill:hover { 
+  border-color: #8b5cf6; 
+  background: rgba(139, 92, 246, 0.1); 
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2); 
+  transform: translateY(-3px); 
+}
+
+.glass-card { 
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(20px); 
+  -webkit-backdrop-filter: blur(20px); 
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+}
+
+html:not(.dark) .glass-card { 
+  background: rgba(255, 255, 255, 0.75); 
+  border: 1px solid rgba(139, 92, 246, 0.15); 
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.03); 
+}
+
+/* 6. Utility Animations */
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-.typing-cursor::after { content: '|'; animation: blink 1s infinite; color: #8b5cf6; }
+.typing-cursor::after { 
+  content: '|'; 
+  animation: blink 1s infinite; 
+  color: #8b5cf6; 
+}
+
 html:not(.dark) .text-github-muted { color: #4b5563; }
 html:not(.dark) h3, html:not(.dark) h1 { color: #1e1b4b; }
+
+#back-to-top { 
+  transition: opacity 0.3s ease, transform 0.3s ease; 
+}
+
+.opacity-0 { opacity: 0; }
+.opacity-100 { opacity: 1; }
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
