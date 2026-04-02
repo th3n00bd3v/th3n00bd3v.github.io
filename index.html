@@ -3,66 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>th3n00bd3v | Portfolio</title>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      root.classList.add("booting");
+
+      try {
+        const storedTheme = localStorage.getItem("color-theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const shouldUseDark = storedTheme === "dark" || (!storedTheme && prefersDark);
+        root.classList.toggle("dark", shouldUseDark);
+      } catch (error) {
+        root.classList.remove("dark");
+      }
+    })();
+  </script>
+  <script src="tailwind.config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="tailwind.config.js"></script> 
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="data.js"></script>
   <script src="script.js" defer></script>
 </head>
-<body class="bg-github-light dark:bg-github-dark text-github-text-light dark:text-github-text font-sans min-h-screen">
-  
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[110]">
-    <button id="back-to-top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
-      <svg class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+<body class="font-sans min-h-screen antialiased">
+  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[110]" aria-label="Quick actions">
+    <button id="back-to-top" type="button" aria-label="Back to top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
+      <svg aria-hidden="true" class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      </svg>
     </button>
-    <button id="theme-toggle" class="p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
-      <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-      <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
+      <svg id="theme-toggle-dark-icon" aria-hidden="true" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+      </svg>
+      <svg id="theme-toggle-light-icon" aria-hidden="true" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+      </svg>
     </button>
   </div>
 
-  <div id="sticky-header-container">
-    <div class="header-visual-bar header-mask">
+  <header id="sticky-header-container">
+    <div class="header-visual-bar">
       <div id="header-wrapper">
-        <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
-        <div id="header-text-block">
-          <h1 id="display-name" class="font-bold dark:text-white tracking-tight font-sans"></h1>
-          <p id="typing-text" class="text-github-accent font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
+        <div class="identity-lockup">
+          <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
+          <div id="header-text-block">
+            <h1 id="display-name" class="font-bold tracking-tight font-sans"></h1>
+            <p id="typing-text" aria-hidden="true" class="font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
+            <p id="role-summary" class="sr-only"></p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </header>
 
-  <div class="h-64 md:h-80"></div>
+  <div class="header-spacer" aria-hidden="true"></div>
 
-  <div class="flex flex-col items-center px-4 w-full max-w-[1000px] mx-auto space-y-16 pb-12">
-    <main class="w-full space-y-16">
-      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
-        <h2 class="text-[14px] font-bold mb-12 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Experience</h2>
-        <div class="relative max-w-xl mx-auto">
-          <div class="absolute left-0 top-1 bottom-0 w-[1px] bg-github-accent/20"></div>
-          <div id="experience-container" class="w-full"></div>
+  <div class="page-shell">
+    <main id="main-content" class="site-main">
+      <section id="experience-section" class="content-section" aria-labelledby="experience-heading">
+        <div class="section-heading">
+          <h2 id="experience-heading" class="section-title">Work Experience</h2>
         </div>
+        <div id="experience-container" class="experience-list"></div>
       </section>
 
-      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
-        <h2 class="text-[14px] font-bold mb-12 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Technical Arsenal</h2>
-        <div id="skills-container" class="grid gap-10 grid-cols-1 md:grid-cols-2 text-left w-full"></div>
+      <section id="skills-section" class="content-section" aria-labelledby="skills-heading">
+        <div class="section-heading">
+          <h2 id="skills-heading" class="section-title">Technical Arsenal</h2>
+        </div>
+        <div id="skills-container" class="skills-grid"></div>
       </section>
 
-      <section class="w-full">
-        <h2 class="text-[14px] font-bold mb-10 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Projects</h2>
-        <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-stretch"></div>
+      <section id="projects-section" class="content-section" aria-labelledby="projects-heading">
+        <div class="section-heading">
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+        </div>
+        <div id="projects-container" class="projects-grid"></div>
       </section>
 
-      <section class="w-full glass-card p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
-        <h2 class="text-[14px] font-bold mb-10 text-github-accent tracking-[0.4em] uppercase font-mono text-center">Connect</h2>
-        <div id="connect-container" class="max-w-2xl mx-auto"></div>
+      <section id="connect-section" class="content-section" aria-labelledby="connect-heading">
+        <div class="section-heading">
+          <h2 id="connect-heading" class="section-title">Connect</h2>
+        </div>
+        <div id="connect-container" class="connect-grid"></div>
       </section>
     </main>
-    <footer id="main-footer" class="w-full py-8 text-center border-t border-github-border/10 flex flex-col items-center"></footer>
+    <footer id="main-footer" class="site-footer"></footer>
   </div>
 </body>
 </html>
