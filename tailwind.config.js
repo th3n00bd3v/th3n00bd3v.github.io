@@ -10,7 +10,7 @@ tailwind.config = {
         "github-text": "#edf5f4",
         "github-text-light": "#152120",
         "github-muted": "#526160",
-        "github-accent": "#176b66"
+        "github-accent": "#1f9fe0"
       },
       fontFamily: {
         sans: ["Outfit", "sans-serif"],

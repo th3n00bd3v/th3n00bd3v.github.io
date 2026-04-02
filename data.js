@@ -80,6 +80,7 @@ const PORTFOLIO_DATA = {
   },
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/sabarish-iyer-b624351b5", group: "Social" },
+    { name: "GitHub", url: "https://github.com/th3n00bd3v", group: "Repos" },
     { name: "GitLab", url: "https://gitlab.com/users/th3n00bd3v/projects", group: "Repos" },
     { name: "Dev.to", url: "https://dev.to/th3n00bd3v", group: "Social" },
     { name: "Letterboxd", url: "https://letterboxd.com/zabilac/", group: "Social" },
