@@ -297,8 +297,7 @@ function renderConnect(container, data) {
 function renderFooter(footer) {
   footer.innerHTML = `
     <div class="footer-inner">
-      <p class="footer-copy">&copy; ${new Date().getFullYear()} th3n00bd3v</p>
-      <p class="footer-note">Portfolio</p>
+      <p class="footer-copy" align="center">&copy; ${new Date().getFullYear()} th3n00bd3v</p>
     </div>
   `;
 }

@@ -282,7 +282,7 @@ html.dark #sticky-header-container {
 }
 
 .header-spacer {
-  height: 12.5rem;
+  height: 2.5rem;
 }
 
 .page-shell {
@@ -715,16 +715,13 @@ html.dark .hover\:border-github-accent:hover {
   gap: 1rem;
 }
 
-.footer-copy,
-.footer-note {
-  margin: 0;
-}
 
 .footer-copy {
   font-size: 0.74rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.20em;
   text-transform: uppercase;
   color: var(--text-secondary);
+
 }
 
 .typing-cursor::after {
@@ -860,7 +857,7 @@ html.dark .hover\:border-github-accent:hover {
   }
 
   .header-spacer {
-    height: 9.5rem;
+    height: 2.5rem;
   }
 
   .page-shell {
