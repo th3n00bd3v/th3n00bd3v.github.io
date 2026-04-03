@@ -45,13 +45,13 @@ const PORTFOLIO_DATA = {
   projects: [
     {
       title: "Software Tools Repository",
-      desc: "A curated list of software tools for system administration and productivity.",
+      desc: "A curated list of software tools for testing, system administration and general IT tasks.",
       url: "https://th3n00bd3v.github.io/software_tools_repo",
       tags: ["HTML", "Tailwind CSS"]
     },
     {
       title: "Explain like a 5-year old",
-      desc: "Simplifying technical concepts into easy-to-understand language.",
+      desc: "Simplifying concepts into easy-to-understand language.",
       url: "https://explaineasily.netlify.app/",
       tags: ["React", "Netlify"]
     },
@@ -63,7 +63,7 @@ const PORTFOLIO_DATA = {
     },
     {
       title: "Devtools Suite",
-      desc: "Browser-based utility suite designed to streamline common developer workflows.",
+      desc: "Browser-based utility suite designed to streamline common developer/tester workflows.",
       url: "https://th3n00bd3v.github.io/devtools_suite",
       tags: ["HTML/CSS", "JavaScript"]
     },
