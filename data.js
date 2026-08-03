@@ -85,7 +85,6 @@ const PORTFOLIO_DATA = {
     { name: "Dev.to", url: "https://dev.to/th3n00bd3v", group: "Social" },
     { name: "Letterboxd", url: "https://letterboxd.com/zabilac/", group: "Social" },
     { name: "Reddit", url: "https://www.reddit.com/u/th3n00bd3v/", group: "Social" },
-    { name: "VSCO", url: "https://vsco.co/th3n00bd3v/gallery", group: "Social" },
     { name: "X", url: "https://x.com/th3n00bd3v", group: "Social" },
     { name: "Proton", url: "mailto:siyer8798@proton.me", group: "Email" },
     { name: "Gmail", url: "mailto:iyer8798@gmail.com", group: "Email" }
