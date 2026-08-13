@@ -28,13 +28,13 @@
   <script src="script.js" defer></script>
 </head>
 <body class="font-sans min-h-screen antialiased">
-  <div class="fixed bottom-6 right-6 flex flex-col gap-3 z-[110]" role="group" aria-label="Quick actions">
+  <div class="theme-actions" role="group" aria-label="Quick actions">
     <button id="back-to-top" type="button" aria-label="Back to top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
       <svg aria-hidden="true" class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
       </svg>
     </button>
-    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="theme-switch glass-card">
       <svg id="theme-toggle-dark-icon" aria-hidden="true" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20">
         <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
       </svg>
@@ -44,24 +44,31 @@
     </button>
   </div>
 
-  <header id="sticky-header-container">
-    <div class="header-visual-bar">
-      <div id="header-wrapper">
-        <div class="identity-lockup">
-          <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
-          <div id="header-text-block">
-            <h1 id="display-name" class="font-bold tracking-tight font-sans"></h1>
-            <p id="typing-text" aria-hidden="true" class="font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
-            <p id="role-summary" class="sr-only"></p>
+  <div class="page-shell">
+    <aside class="intro-sidebar" aria-label="Intro and contact">
+      <header id="sticky-header-container">
+        <div class="header-visual-bar">
+          <div id="header-wrapper">
+            <div class="identity-lockup">
+              <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
+              <div id="header-text-block">
+                <h1 id="display-name" class="font-bold tracking-tight font-sans"></h1>
+                <p id="typing-text" aria-hidden="true" class="font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
+                <p id="role-summary" class="sr-only"></p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  </header>
+      </header>
 
-  <div class="header-spacer" aria-hidden="true"></div>
+      <section id="connect-section" class="content-section" aria-labelledby="connect-heading">
+        <div class="section-heading">
+          <h2 id="connect-heading" class="section-title">Connect</h2>
+        </div>
+        <div id="connect-container" class="connect-grid"></div>
+      </section>
+    </aside>
 
-  <div class="page-shell">
     <main id="main-content" class="site-main">
       <section id="experience-section" class="content-section" aria-labelledby="experience-heading">
         <div class="section-heading">
@@ -72,7 +79,7 @@
 
       <section id="skills-section" class="content-section" aria-labelledby="skills-heading">
         <div class="section-heading">
-          <h2 id="skills-heading" class="section-title">Technical Arsenal</h2>
+          <h2 id="skills-heading" class="section-title">Skills</h2>
         </div>
         <div id="skills-container" class="skills-grid"></div>
       </section>
@@ -82,13 +89,6 @@
           <h2 id="projects-heading" class="section-title">Projects</h2>
         </div>
         <div id="projects-container" class="projects-grid"></div>
-      </section>
-
-      <section id="connect-section" class="content-section" aria-labelledby="connect-heading">
-        <div class="section-heading">
-          <h2 id="connect-heading" class="section-title">Connect</h2>
-        </div>
-        <div id="connect-container" class="connect-grid"></div>
       </section>
     </main>
     <footer id="main-footer" class="site-footer"></footer>

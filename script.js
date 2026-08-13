@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   finishBoot();
 });
 
-const PROJECTS_PER_PAGE = 2;
+const PROJECTS_PER_PAGE = 4;
 let currentProjectPage = 1;
 
 function renderUI() {
@@ -157,8 +157,12 @@ function renderProjects(container, data) {
   const projectsToRender = data.slice(start, start + PROJECTS_PER_PAGE);
 
   projectsToRender.forEach((project, index) => {
-    const article = document.createElement("article");
-    article.className = "project-card surface-panel glass-card";
+    const article = document.createElement("a");
+    article.className = "project-card surface-panel glass-card project-card-link";
+    article.href = project.url ?? "#";
+    article.target = "_blank";
+    article.rel = "noopener noreferrer";
+    article.setAttribute("aria-label", `${project.title ?? "Project"} (opens in a new tab)`);
 
     const title = document.createElement("h3");
     title.className = "project-title";
@@ -177,21 +181,12 @@ function renderProjects(container, data) {
       tags.appendChild(tagEl);
     });
 
-    const link = document.createElement("a");
-    link.className = "project-link";
-    link.href = project.url ?? "#";
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", "Open project (opens in a new tab)");
-
-    const linkText = document.createElement("span");
-    linkText.textContent = "Open Project";
     const linkIcon = document.createElement("span");
+    linkIcon.className = "project-link";
     linkIcon.setAttribute("aria-hidden", "true");
     linkIcon.textContent = "↗";
-    link.append(linkText, linkIcon);
 
-    article.append(title, desc, tags, link);
+    article.append(title, desc, tags, linkIcon);
     container.appendChild(article);
   });
 
@@ -309,7 +304,8 @@ function initScrollEffects() {
 
   const updateScrollState = () => {
     const scrollY = window.scrollY;
-    header?.classList.toggle("header-shrunk", scrollY > 32);
+    const isSingleColumn = window.matchMedia("(max-width: 900px)").matches;
+    header?.classList.toggle("header-shrunk", isSingleColumn && scrollY > 32);
 
     if (!backToTop) return;
 
@@ -329,6 +325,7 @@ function initScrollEffects() {
   };
 
   window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
   updateScrollState();
 
   backToTop?.addEventListener("click", event => {
