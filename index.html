@@ -20,22 +20,24 @@
       }
     })();
   </script>
-  <script src="tailwind.config.js"></script>
+  <script src="config/tailwind.config.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="data.js"></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body class="font-sans min-h-screen antialiased">
   <div class="theme-actions" role="group" aria-label="Quick actions">
-    <button id="back-to-top" type="button" aria-label="Back to top" class="hidden p-3 rounded-full glass-card shadow-xl hover:border-github-accent transform hover:scale-110 transition-all">
-      <svg aria-hidden="true" class="w-5 h-5 text-github-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <button id="back-to-top" type="button" aria-label="Back to top" class="hidden">
+      <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
       </svg>
     </button>
-    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="theme-switch glass-card">
-      <svg id="theme-toggle-dark-icon" aria-hidden="true" class="hidden w-5 h-5 text-github-accent" fill="currentColor" viewBox="0 0 20 20">
+    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="theme-switch">
+      <svg id="theme-toggle-dark-icon" aria-hidden="true" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
         <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
       </svg>
       <svg id="theme-toggle-light-icon" aria-hidden="true" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
@@ -50,7 +52,7 @@
         <div class="header-visual-bar">
           <div id="header-wrapper">
             <div class="identity-lockup">
-              <img id="avatar-img" class="shadow-2xl object-cover" src="" alt="Avatar">
+              <img id="avatar-img" src="" alt="Avatar">
               <div id="header-text-block">
                 <h1 id="display-name" class="font-bold tracking-tight font-sans"></h1>
                 <p id="typing-text" aria-hidden="true" class="font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
