@@ -4,96 +4,281 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>th3n00bd3v | Portfolio</title>
+  <meta name="theme-color" content="#E8ECEB" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0E1C20" media="(prefers-color-scheme: dark)">
+  <title>th3n00bd3v — Software QA &amp; IT</title>
+  <meta name="description" content="Portfolio of th3n00bd3v: software QA, IT operations, and practical tools for testers and system administrators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="th3n00bd3v — Software QA &amp; IT">
+  <meta property="og:description" content="Software QA, IT operations, and practical tools for testers and system administrators.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
-      const root = document.documentElement;
-      root.classList.add("booting");
-
       try {
-        const storedTheme = localStorage.getItem("color-theme");
+        const stored = localStorage.getItem("color-theme");
         const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const shouldUseDark = storedTheme === "dark" || (!storedTheme && prefersDark);
-        root.classList.toggle("dark", shouldUseDark);
+        document.documentElement.classList.toggle("dark", stored === "dark" || (!stored && prefersDark));
       } catch (error) {
-        root.classList.remove("dark");
+        document.documentElement.classList.remove("dark");
       }
     })();
   </script>
-  <script src="config/tailwind.config.js"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/data.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/interactions.js"></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/interactions.js" defer></script>
 </head>
-<body class="font-sans min-h-screen antialiased">
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="mobile-header" id="mobile-header" aria-hidden="true">
+    <picture>
+      <source srcset="assets/images/avatar.webp" type="image/webp">
+      <img src="assets/images/avatar.png" alt="" width="32" height="32">
+    </picture>
+    <span>th3n00bd3v</span>
+  </div>
+
   <div class="theme-actions" role="group" aria-label="Quick actions">
-    <button id="back-to-top" type="button" aria-label="Back to top" class="hidden">
-      <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    <button id="back-to-top" type="button" aria-label="Back to top">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+        <path d="M12 19V5m0 0-6 6m6-6 6 6"></path>
       </svg>
     </button>
-    <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="theme-switch">
-      <svg id="theme-toggle-dark-icon" aria-hidden="true" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+    <button id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path>
       </svg>
-      <svg id="theme-toggle-light-icon" aria-hidden="true" class="hidden w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
-        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+      <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1m0-14.2-2.1 2.1m-10 10L4.9 19.1"></path>
       </svg>
     </button>
   </div>
 
   <div class="page-shell">
-    <aside class="intro-sidebar" aria-label="Intro and contact">
-      <header id="sticky-header-container">
-        <div class="header-visual-bar">
-          <div id="header-wrapper">
-            <div class="identity-lockup">
-              <img id="avatar-img" src="" alt="Avatar">
-              <div id="header-text-block">
-                <h1 id="display-name" class="font-bold tracking-tight font-sans"></h1>
-                <p id="typing-text" aria-hidden="true" class="font-mono tracking-tighter typing-cursor min-h-[1.5em]"></p>
-                <p id="role-summary" class="sr-only"></p>
-              </div>
-            </div>
-          </div>
+    <aside class="intro-rail" aria-label="About and contact">
+      <header class="hero">
+        <div class="hero-lockup">
+          <picture>
+            <source srcset="assets/images/avatar.webp" type="image/webp">
+            <img class="hero-avatar" src="assets/images/avatar.png" alt="th3n00bd3v portrait" width="72" height="72" fetchpriority="high">
+          </picture>
+          <h1 class="hero-name">th3n00bd3v</h1>
         </div>
+        <p id="typing-text" class="hero-roles typing-cursor" aria-hidden="true" data-roles="Software Tester|Cyber Security|IT Enthusiast|Constant Learner">Software Tester</p>
+        <p class="sr-only">Software Tester, Cyber Security, IT Enthusiast, Constant Learner</p>
+
       </header>
 
-      <section id="connect-section" class="content-section" aria-labelledby="connect-heading">
-        <div class="section-heading">
-          <h2 id="connect-heading" class="section-title">Connect</h2>
+      <nav class="contact-nav" aria-label="Contact and profiles">
+        <a class="resume-link" href="assets/sabarishiyer_resume.pdf" target="_blank" rel="noopener noreferrer">
+          Download resume<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+
+        <div class="contact-group">
+          <h2 class="contact-label">Social</h2>
+          <ul class="contact-items">
+            <li><a href="https://www.linkedin.com/in/sabarish-iyer-b624351b5" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://dev.to/th3n00bd3v" target="_blank" rel="noopener noreferrer">Dev.to<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://letterboxd.com/zabilac/" target="_blank" rel="noopener noreferrer">Letterboxd<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.reddit.com/u/th3n00bd3v/" target="_blank" rel="noopener noreferrer">Reddit<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://x.com/th3n00bd3v" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
         </div>
-        <div id="connect-container" class="connect-grid"></div>
-      </section>
+
+        <div class="contact-group">
+          <h2 class="contact-label">Repos</h2>
+          <ul class="contact-items">
+            <li><a href="https://github.com/th3n00bd3v" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a href="https://gitlab.com/users/th3n00bd3v/projects" target="_blank" rel="noopener noreferrer">GitLab<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+
+        <div class="contact-group">
+          <h2 class="contact-label">Email</h2>
+          <ul class="contact-items">
+            <li><a href="mailto:siyer8798@proton.me">siyer8798@proton.me</a></li>
+            <li><a href="mailto:iyer8798@gmail.com">iyer8798@gmail.com</a></li>
+          </ul>
+        </div>
+      </nav>
     </aside>
 
-    <main id="main-content" class="site-main">
-      <section id="experience-section" class="content-section" aria-labelledby="experience-heading">
-        <div class="section-heading">
-          <h2 id="experience-heading" class="section-title">Work Experience</h2>
-        </div>
-        <div id="experience-container" class="experience-list"></div>
+    <main id="main-content" class="record-flow">
+      <section class="record-section" aria-labelledby="experience-heading">
+        <h2 id="experience-heading" class="section-title">Experience</h2>
+
+        <ol class="experience-list">
+          <li class="experience-entry">
+            <div class="entry-top">
+              <h3>Echelon Consulting, L.L.C.</h3>
+              <span class="status-marker">Current</span>
+            </div>
+            <p class="entry-location">Ahmedabad</p>
+            <div class="role-row">
+              <span class="role-name">Software QA</span>
+              <span class="entry-date">September 2025 — Present</span>
+            </div>
+          </li>
+
+          <li class="experience-entry">
+            <div class="entry-top">
+              <h3>IMS, IIT Gandhinagar</h3>
+            </div>
+            <p class="entry-location">Gandhinagar</p>
+            <div class="role-row">
+              <span class="role-name">IT Operator - II</span>
+              <span class="entry-date">July 2024 — September 2025</span>
+            </div>
+            <div class="role-row">
+              <span class="role-name">Software Tester</span>
+              <span class="entry-date">July 2021 — June 2024</span>
+            </div>
+          </li>
+        </ol>
       </section>
 
-      <section id="skills-section" class="content-section" aria-labelledby="skills-heading">
-        <div class="section-heading">
-          <h2 id="skills-heading" class="section-title">Skills</h2>
-        </div>
-        <div id="skills-container" class="skills-grid"></div>
+      <section class="record-section" aria-labelledby="capabilities-heading">
+        <h2 id="capabilities-heading" class="section-title">Capabilities</h2>
+
+        <table class="capability-table">
+          <caption class="sr-only">Skills and tools by category</caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Practice</th>
+              <th scope="col">Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Testing</th>
+              <td>
+                <span class="group-label">Practice</span>
+                <ul class="capability-tags">
+                  <li>Manual</li><li>Functional</li><li>Integration</li><li>E2E</li><li>Database</li><li>API</li>
+                </ul>
+              </td>
+              <td>
+                <span class="group-label">Tools</span>
+                <ul class="capability-tags">
+                  <li>Selenium</li><li>Cypress</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Programming and scripting</th>
+              <td>
+                <span class="group-label">Practice</span>
+                <ul class="capability-tags">
+                  <li>HTML/CSS</li><li>JavaScript</li><li>Python</li><li>Bash</li>
+                </ul>
+              </td>
+              <td>
+                <span class="group-label">Tools</span>
+                <ul class="capability-tags">
+                  <li>VSCode</li><li>Codex</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">IT and infrastructure</th>
+              <td>
+                <span class="group-label">Practice</span>
+                <ul class="capability-tags">
+                  <li>Virtualization</li><li>Operating system</li>
+                </ul>
+              </td>
+              <td>
+                <span class="group-label">Tools</span>
+                <ul class="capability-tags">
+                  <li>Docker</li><li>Virtualbox</li><li>VMWare</li><li>Windows</li><li>Linux (Ubuntu, Kali)</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Soft skills</th>
+              <td>
+                <span class="group-label">Practice</span>
+                <ul class="capability-tags">
+                  <li>Test case documentation</li><li>Test suite documentation</li><li>Problem solving</li><li>Learning ability</li>
+                </ul>
+              </td>
+              <td>
+                <span class="group-label">Tools</span>
+                <ul class="capability-tags">
+                  <li>MS Office Suite</li><li>Google Suite</li><li>Figma</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
-      <section id="projects-section" class="content-section" aria-labelledby="projects-heading">
-        <div class="section-heading">
-          <h2 id="projects-heading" class="section-title">Projects</h2>
-        </div>
-        <div id="projects-container" class="projects-grid"></div>
+      <section class="record-section" aria-labelledby="work-heading">
+        <h2 id="work-heading" class="section-title">Selected work</h2>
+
+        <ul class="work-list">
+          <li class="work-entry">
+            <a href="https://th3n00bd3v.github.io/software_tools_repo" target="_blank" rel="noopener noreferrer">
+              <span class="work-title">Software Tools Repository</span>
+              <span class="work-body">
+                <span class="work-desc">A curated list of software tools for testing, system administration and general IT tasks.</span>
+                <span class="work-tags">HTML, Tailwind CSS</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="work-entry">
+            <a href="https://explaineasily.netlify.app/" target="_blank" rel="noopener noreferrer">
+              <span class="work-title">Explain like a 5-year old</span>
+              <span class="work-body">
+                <span class="work-desc">Simplifying concepts into easy-to-understand language.</span>
+                <span class="work-tags">React, Netlify</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="work-entry">
+            <a href="https://github.com/th3n00bd3v/Installed-Apps-List" target="_blank" rel="noopener noreferrer">
+              <span class="work-title">Apps Report Generator</span>
+              <span class="work-body">
+                <span class="work-desc">Utility script to generate comprehensive reports of installed software.</span>
+                <span class="work-tags">PowerShell, CLI</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="work-entry">
+            <a href="https://th3n00bd3v.github.io/devtools_suite" target="_blank" rel="noopener noreferrer">
+              <span class="work-title">Devtools Suite</span>
+              <span class="work-body">
+                <span class="work-desc">Browser-based utility suite designed to streamline common developer/tester workflows.</span>
+                <span class="work-tags">HTML/CSS, JavaScript</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li class="work-entry">
+            <a href="https://th3n00bd3v.github.io/workpulse" target="_blank" rel="noopener noreferrer">
+              <span class="work-title">Work Pulse</span>
+              <span class="work-body">
+                <span class="work-desc">A time calculator app for tracking work time and breaks for better time management.</span>
+                <span class="work-tags">HTML/CSS, JavaScript</span>
+              </span>
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
-    <footer id="main-footer" class="site-footer"></footer>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 th3n00bd3v</p>
+    </footer>
   </div>
 </body>
 </html>
