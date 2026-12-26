@@ -1,18 +1,18 @@
 ---
+import BrandIcon, { type BrandIconName } from "@/components/BrandIcon.astro";
 import Icon from "@/components/Icon.astro";
-import type { IconName } from "@/data/icons";
-import { portfolio } from "../data/portfolio";
+import { portfolio } from "@/data/portfolio";
 
 const { resume, contactGroups } = portfolio;
 
-const iconByName: Record<string, IconName> = {
-  LinkedIn: "briefcase",
-  "Dev.to": "code",
-  Letterboxd: "film",
-  Reddit: "message-circle",
-  X: "at-sign",
-  GitHub: "code",
-  GitLab: "globe",
+const brandIconByName: Record<string, BrandIconName> = {
+  LinkedIn: "linkedin",
+  "Dev.to": "devto",
+  Letterboxd: "letterboxd",
+  Reddit: "reddit",
+  X: "x",
+  GitHub: "github",
+  GitLab: "gitlab",
 };
 ---
 
@@ -45,12 +45,14 @@ const iconByName: Record<string, IconName> = {
                 aria-label={link.external ? `${link.name} (opens in a new tab)` : undefined}
                 title={link.external ? link.name : undefined}
               >
-                <Icon
-                  name={link.external ? (iconByName[link.name] ?? "globe") : "mail"}
-                  size={link.external ? 16 : 14}
-                  class="connect-link-icon"
-                />
-                {!link.external && <span class="connect-link-name">{link.name}</span>}
+                {link.external ? (
+                  <BrandIcon name={brandIconByName[link.name] ?? "github"} size={16} class="connect-link-icon" />
+                ) : (
+                  <>
+                    <Icon name="mail" size={14} class="connect-link-icon" />
+                    <span class="connect-link-name">{link.name}</span>
+                  </>
+                )}
               </a>
             ))}
           </div>

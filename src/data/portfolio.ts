@@ -1,3 +1,5 @@
+import { SITE } from "@/site.config";
+
 export type ExperienceEntry = {
   company: string;
   location: string;
@@ -25,9 +27,8 @@ export type ContactGroup = {
 
 export const portfolio = {
   profile: {
-    name: "th3n00bd3v",
+    name: SITE.name,
     roles: ["Software Tester", "Cyber Security", "IT Enthusiast", "Constant Learner"],
-    currentStatus: "Software QA at Echelon Consulting, Ahmedabad",
     avatar: {
       webp: "/images/avatar.webp",
       png: "/images/avatar.png",

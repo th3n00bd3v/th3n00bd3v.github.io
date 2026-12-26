@@ -1,0 +1,26 @@
+---
+import { portfolio } from "@/data/portfolio";
+
+interface Props {
+  size: number;
+  id?: string;
+  alt?: string;
+  fetchpriority?: "high" | "low" | "auto";
+}
+
+const { size, id, alt = "", fetchpriority } = Astro.props;
+const { avatar } = portfolio.profile;
+---
+
+<picture>
+  <source srcset={avatar.webp} type="image/webp" />
+  <img
+    id={id}
+    class="avatar-img"
+    src={avatar.png}
+    alt={alt}
+    width={size}
+    height={size}
+    fetchpriority={fetchpriority}
+  />
+</picture>

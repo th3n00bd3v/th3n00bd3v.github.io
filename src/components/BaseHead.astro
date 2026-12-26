@@ -2,7 +2,7 @@
 import { Font } from "astro:assets";
 import { SITE } from "@/site.config";
 
-interface Props {
+export interface Props {
   title?: string;
   description?: string;
   image?: string;
@@ -24,8 +24,7 @@ const socialImage = image ? new URL(image, Astro.site) : undefined;
 <meta name="generator" content={Astro.generator} />
 <meta name="author" content={SITE.name} />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0A0A0A" />
 
 <link rel="canonical" href={canonicalURL} />
 
@@ -60,7 +59,10 @@ const socialImage = image ? new URL(image, Astro.site) : undefined;
     try {
       const stored = localStorage.getItem("color-theme");
       // Dark-first: only an explicit "light" preference switches away from dark.
-      root.classList.toggle("dark", stored !== "light");
+      const isDark = stored !== "light";
+      root.classList.toggle("dark", isDark);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0A0A0A" : "#EDEDED");
     } catch (error) {
       root.classList.add("dark");
     }

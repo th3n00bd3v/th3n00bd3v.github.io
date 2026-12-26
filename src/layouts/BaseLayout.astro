@@ -1,13 +1,9 @@
 ---
-import BaseHead from "@/components/BaseHead.astro";
+import BaseHead, { type Props as HeadProps } from "@/components/BaseHead.astro";
 import "@/styles/global.css";
 import { SITE } from "@/site.config";
 
-interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
-}
+type Props = HeadProps;
 
 const { title = SITE.title, description = SITE.description, image } = Astro.props;
 ---

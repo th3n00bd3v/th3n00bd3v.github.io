@@ -5,9 +5,12 @@ const typingTarget = document.getElementById("typing-text") as HTMLElement | nul
 const mobileHeader = document.getElementById("mobile-header") as HTMLElement | null;
 const heroHeader = document.getElementById("sticky-header-container") as HTMLElement | null;
 
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
 const updateThemeButton = () => {
-  if (!themeBtn) return;
   const isDark = root.classList.contains("dark");
+  themeMeta?.setAttribute("content", isDark ? "#0A0A0A" : "#EDEDED");
+  if (!themeBtn) return;
   themeBtn.setAttribute("aria-pressed", String(isDark));
   themeBtn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
 };

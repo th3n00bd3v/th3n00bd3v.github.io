@@ -1,13 +1,11 @@
 ---
-import { portfolio } from "../data/portfolio";
+import Avatar from "@/components/Avatar.astro";
+import { portfolio } from "@/data/portfolio";
 
 const { profile } = portfolio;
 ---
 
 <div class="mobile-header" id="mobile-header" aria-hidden="true">
-  <picture>
-    <source srcset={profile.avatar.webp} type="image/webp" />
-    <img src={profile.avatar.png} alt="" width="32" height="32" />
-  </picture>
+  <Avatar size={32} />
   <span>{profile.name}</span>
 </div>

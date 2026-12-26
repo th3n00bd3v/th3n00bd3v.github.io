@@ -1,6 +1,6 @@
 ---
 import Icon from "@/components/Icon.astro";
-import { portfolio } from "../data/portfolio";
+import { portfolio } from "@/data/portfolio";
 
 const pageSize = 4;
 ---
@@ -10,7 +10,7 @@ const pageSize = 4;
     <h2 id="projects-heading" class="section-title">Projects</h2>
   </div>
 
-  <div id="projects-container" class="projects-grid" data-projects-grid>
+  <div id="projects-container" class="projects-grid" data-projects-grid data-page-size={pageSize}>
     {portfolio.projects.map((project) => (
       <a
         class="project-card surface-panel project-card-link"
@@ -47,10 +47,10 @@ const pageSize = 4;
 
 <script is:inline>
   (() => {
-    const perPage = 4;
     const grid = document.querySelector("[data-projects-grid]");
     const pager = document.querySelector("[data-projects-pagination]");
     if (!grid || !pager) return;
+    const perPage = Number(grid.dataset.pageSize) || 4;
 
     const cards = Array.from(grid.querySelectorAll("[data-project-card]"));
     const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
