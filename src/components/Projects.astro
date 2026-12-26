@@ -1,0 +1,90 @@
+---
+import Icon from "@/components/Icon.astro";
+import { portfolio } from "../data/portfolio";
+
+const pageSize = 4;
+---
+
+<section id="projects-section" class="content-section" aria-labelledby="projects-heading">
+  <div class="section-heading">
+    <h2 id="projects-heading" class="section-title">Projects</h2>
+  </div>
+
+  <div id="projects-container" class="projects-grid" data-projects-grid>
+    {portfolio.projects.map((project) => (
+      <a
+        class="project-card surface-panel project-card-link"
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title} (opens in a new tab)`}
+        data-project-card
+      >
+        <h3 class="project-title">{project.title}</h3>
+        <p class="project-desc">{project.description}</p>
+        <div class="project-tags">
+          {project.tags.map((tag) => <span class="project-tag">{tag}</span>)}
+        </div>
+        <span class="project-link" aria-hidden="true">
+          <Icon name="arrow-up-right" size={17} />
+        </span>
+      </a>
+    ))}
+
+    {portfolio.projects.length > pageSize && (
+      <nav class="project-pagination" aria-label="Projects pagination" data-projects-pagination hidden>
+        <button type="button" class="project-page-btn" data-page="prev" aria-label="Previous projects page">
+          <Icon name="chevron-left" size={15} />
+        </button>
+        <p class="project-page-status" aria-live="polite"></p>
+        <button type="button" class="project-page-btn" data-page="next" aria-label="Next projects page">
+          <Icon name="chevron-right" size={15} />
+        </button>
+      </nav>
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const perPage = 4;
+    const grid = document.querySelector("[data-projects-grid]");
+    const pager = document.querySelector("[data-projects-pagination]");
+    if (!grid || !pager) return;
+
+    const cards = Array.from(grid.querySelectorAll("[data-project-card]"));
+    const totalPages = Math.max(1, Math.ceil(cards.length / perPage));
+    if (totalPages <= 1) return;
+
+    let page = 1;
+    const status = pager.querySelector(".project-page-status");
+    const prev = pager.querySelector('[data-page="prev"]');
+    const next = pager.querySelector('[data-page="next"]');
+
+    const render = () => {
+      cards.forEach((card, index) => {
+        card.hidden = index < (page - 1) * perPage || index >= page * perPage;
+      });
+      if (status) status.textContent = page + " out of " + totalPages;
+      if (prev) prev.disabled = page === 1;
+      if (next) next.disabled = page === totalPages;
+    };
+
+    prev?.addEventListener("click", () => {
+      if (page > 1) {
+        page -= 1;
+        render();
+      }
+    });
+
+    next?.addEventListener("click", () => {
+      if (page < totalPages) {
+        page += 1;
+        render();
+      }
+    });
+
+    pager.hidden = false;
+    render();
+  })();
+</script>

@@ -1,0 +1,24 @@
+---
+import { portfolio } from "../data/portfolio";
+
+const { profile } = portfolio;
+const roles = profile.roles.join("|");
+---
+
+<header id="sticky-header-container">
+  <div class="header-visual-bar">
+    <div id="header-wrapper">
+      <div class="identity-lockup">
+        <picture>
+          <source srcset={profile.avatar.webp} type="image/webp" />
+          <img id="avatar-img" src={profile.avatar.png} alt={`${profile.name} avatar`} width="96" height="96" fetchpriority="high" />
+        </picture>
+        <div id="header-text-block">
+          <h1 id="display-name">{profile.name}</h1>
+          <p id="typing-text" class="typing-cursor" aria-hidden="true" data-roles={roles}>{profile.roles[0]}</p>
+          <p id="role-summary" class="sr-only">{profile.roles.join(", ")}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,41 @@
+---
+import { portfolio } from "../data/portfolio";
+---
+
+<section id="skills-section" class="content-section" aria-labelledby="skills-heading">
+  <div class="section-heading">
+    <h2 id="skills-heading" class="section-title">Skills</h2>
+  </div>
+
+  <div id="skills-container" class="skills-grid">
+    <table class="skills-table surface-panel">
+      <caption class="sr-only">Skills and tools by category</caption>
+      <thead class="skills-table-head">
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Skills</th>
+          <th scope="col">Tools</th>
+        </tr>
+      </thead>
+      <tbody>
+        {portfolio.skills.map((item) => (
+          <tr class="skills-table-row">
+            <td class="skills-table-category">
+              <p class="skill-category-label">{item.category}</p>
+            </td>
+            <td>
+              <div class="skill-pill-grid">
+                {item.practice.map((value) => <span class="skill-pill">{value}</span>)}
+              </div>
+            </td>
+            <td>
+              <div class="skill-pill-grid">
+                {item.tools.map((value) => <span class="skill-pill">{value}</span>)}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

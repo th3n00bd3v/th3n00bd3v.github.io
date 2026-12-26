@@ -1,0 +1,16 @@
+export type IconName =
+  | "arrow-up"
+  | "arrow-up-right"
+  | "chevron-left"
+  | "chevron-right"
+  | "sun"
+  | "moon"
+  | "download"
+  | "mail"
+  | "map-pin"
+  | "briefcase"
+  | "code"
+  | "film"
+  | "message-circle"
+  | "at-sign"
+  | "globe";

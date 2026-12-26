@@ -1,0 +1,45 @@
+---
+import Icon from "@/components/Icon.astro";
+import { portfolio } from "../data/portfolio";
+---
+
+<section id="experience-section" class="content-section" aria-labelledby="experience-heading">
+  <div class="section-heading">
+    <h2 id="experience-heading" class="section-title">Work Experience</h2>
+  </div>
+
+  <ol class="timeline">
+    {portfolio.experience.map((entry) => (
+      <li class:list={["timeline-entry", { "is-current": entry.current }]}>
+        <div class="timeline-period" aria-hidden="true">
+          {entry.roles.map((role) => (
+            <span class="timeline-period-line">
+              <span class="timeline-marker"></span>
+              <span>{role.period}</span>
+            </span>
+          ))}
+        </div>
+
+        <div>
+          <div class="timeline-header">
+            <h3 class="timeline-company">{entry.company}</h3>
+            {entry.current && <span class="timeline-badge">Current</span>}
+          </div>
+          <p class="timeline-location">
+            <Icon name="map-pin" size={13} class="icon-inline" />
+            <span>{entry.location}</span>
+          </p>
+
+          <div class="timeline-roles">
+            {entry.roles.map((role) => (
+              <div class="timeline-role">
+                <p class="timeline-role-title">{role.title}</p>
+                <p class="timeline-role-period">{role.period}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

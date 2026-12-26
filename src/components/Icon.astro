@@ -1,0 +1,63 @@
+---
+import {
+  ArrowUp,
+  ArrowUpRight,
+  AtSign,
+  Briefcase,
+  ChevronLeft,
+  ChevronRight,
+  CodeXml,
+  Download,
+  Film,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Moon,
+  Sun,
+  type AstroComponent,
+} from "@lucide/astro";
+import type { IconName } from "@/data/icons";
+
+const icons: Record<IconName, AstroComponent> = {
+  "arrow-up": ArrowUp,
+  "arrow-up-right": ArrowUpRight,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
+  sun: Sun,
+  moon: Moon,
+  download: Download,
+  mail: Mail,
+  "map-pin": MapPin,
+  briefcase: Briefcase,
+  code: CodeXml,
+  film: Film,
+  "message-circle": MessageCircle,
+  "at-sign": AtSign,
+  globe: Globe,
+};
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  "stroke-width"?: number;
+}
+
+const {
+  name,
+  size = 18,
+  class: className,
+  "stroke-width": strokeWidth = 1.8,
+} = Astro.props;
+
+const Component = icons[name];
+---
+
+<Component
+  size={size}
+  class={className}
+  stroke-width={strokeWidth}
+  aria-hidden="true"
+  focusable="false"
+/>

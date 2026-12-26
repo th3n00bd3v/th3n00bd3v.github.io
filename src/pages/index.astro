@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ThemeActions from "../components/ThemeActions.astro";
+import MobileHeader from "../components/MobileHeader.astro";
+import Hero from "../components/Hero.astro";
+import Contact from "../components/Contact.astro";
+import Experience from "../components/Experience.astro";
+import Skills from "../components/Skills.astro";
+import Projects from "../components/Projects.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout>
+  <ThemeActions />
+  <MobileHeader />
+
+  <div class="page-shell">
+    <aside class="intro-sidebar" aria-label="Intro and contact">
+      <Hero />
+      <Contact />
+    </aside>
+
+    <main id="main-content" class="site-main">
+      <Experience />
+      <Skills />
+      <Projects />
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>

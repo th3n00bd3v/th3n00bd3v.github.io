@@ -1,0 +1,68 @@
+---
+import { Font } from "astro:assets";
+import { SITE } from "@/site.config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image = SITE.ogImage,
+} = Astro.props;
+
+const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImage = image ? new URL(image, Astro.site) : undefined;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<meta name="author" content={SITE.name} />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#EDEDED" media="(prefers-color-scheme: light)" />
+
+<link rel="canonical" href={canonicalURL} />
+
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:description" content={description} />
+{socialImage && <meta property="og:image" content={socialImage} />}
+{socialImage && <meta property="og:image:alt" content={`${SITE.name} — Software QA & IT`} />}
+
+<meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+{socialImage && <meta name="twitter:image" content={socialImage} />}
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="robots" content="index, follow" />
+
+<Font cssVariable="--ff-sans" preload />
+<Font cssVariable="--ff-mono" preload />
+
+<script is:inline>
+  (function () {
+    const root = document.documentElement;
+    root.classList.add("booting");
+    try {
+      const stored = localStorage.getItem("color-theme");
+      // Dark-first: only an explicit "light" preference switches away from dark.
+      root.classList.toggle("dark", stored !== "light");
+    } catch (error) {
+      root.classList.add("dark");
+    }
+  })();
+</script>
